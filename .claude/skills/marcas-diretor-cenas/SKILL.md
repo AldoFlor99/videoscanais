@@ -25,6 +25,15 @@ Não altera a narração. Recebe: roteiro aprovado, tabela de imagens (com créd
 }
 ```
 
+## Tipos de cena (o Tico é o apresentador e quase sempre está na tela)
+
+- `quadro` — **padrão para fotos**: a foto entra como polaroid e o Tico aponta com a varinha (pose `professor`). Use `legendaQuadro` para ano/lugar curto.
+- `imagem` — foto em tela cheia para momentos de impacto; o Tico aparece pequeno no canto (desligar com `mascoteCanto: false`).
+- `numero` — número gigante quando é falado; Tico reage (`chocado`, `comemorando`, `cabisbaixo`).
+- `mascote` — só o Tico grande, falando: gancho, explicação, pergunta final.
+- `etiquetas` (qualquer tipo): selos que pulam na tela, `{"texto":"FALIU","em":0.8,"x":70,"y":20}` (em = segundos desde o início da cena; x/y em %). Use 1–2 por cena nas palavras-chave.
+- Poses: neutro, apontando, professor, chocado, pensando, comemorando, cabisbaixo, explicando. A boca mexe sozinha sempre que há narração.
+
 ## Regras de corte
 
 - Cenas **contíguas**: o `fim` de uma = `inicio` da próxima; a última termina em `duracao` (= fim do áudio + 0,4 s). Sem buraco, sem tela parada.

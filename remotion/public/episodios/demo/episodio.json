@@ -1,23 +1,121 @@
 {
-  "titulo": "Conheça o Tico",
-  "cor": "#FFC400",
-  "duracao": 8,
-  "cenas": [
-    {"inicio": 0, "fim": 2.5, "tipo": "mascote", "pose": "comemorando"},
-    {"inicio": 2.5, "fim": 5, "tipo": "numero", "numero": "R$ 1 BI", "rotulo": "em 5 anos", "pose": "chocado", "poseAnterior": "neutro"},
-    {"inicio": 5, "fim": 8, "tipo": "mascote", "pose": "apontando", "poseAnterior": "pensando"}
-  ],
-  "palavras": [
-    {"texto": "Oi,", "inicio": 0.2, "fim": 0.6},
-    {"texto": "eu", "inicio": 0.6, "fim": 0.8},
-    {"texto": "sou", "inicio": 0.8, "fim": 1.0},
-    {"texto": "o", "inicio": 1.0, "fim": 1.1},
-    {"texto": "Tico", "inicio": 1.1, "fim": 1.8, "destaque": true},
-    {"texto": "e", "inicio": 2.6, "fim": 2.8},
-    {"texto": "conto", "inicio": 2.8, "fim": 3.2},
-    {"texto": "histórias", "inicio": 3.2, "fim": 3.9, "destaque": true},
-    {"texto": "de", "inicio": 5.1, "fim": 5.3},
-    {"texto": "grandes", "inicio": 5.3, "fim": 5.8},
-    {"texto": "empresas", "inicio": 5.8, "fim": 6.8, "destaque": true}
-  ]
+ "titulo": "Conheça o Tico",
+ "cor": "#FFC400",
+ "duracao": 11,
+ "cenas": [
+  {
+   "inicio": 0,
+   "fim": 2.5,
+   "tipo": "mascote",
+   "pose": "comemorando"
+  },
+  {
+   "inicio": 2.5,
+   "fim": 5,
+   "tipo": "numero",
+   "numero": "R$ 1 BI",
+   "rotulo": "em 5 anos",
+   "pose": "chocado",
+   "poseAnterior": "neutro"
+  },
+  {
+   "inicio": 5,
+   "fim": 8,
+   "tipo": "mascote",
+   "pose": "apontando",
+   "poseAnterior": "pensando"
+  },
+  {
+   "inicio": 8,
+   "fim": 11,
+   "tipo": "quadro",
+   "imagem": "episodios/demo/teste.jpg",
+   "legendaQuadro": "1927",
+   "credito": "Imagem de teste",
+   "etiquetas": [
+    {
+     "texto": "Fundada!",
+     "em": 0.6,
+     "x": 72,
+     "y": 18
+    }
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "texto": "Oi,",
+   "inicio": 0.2,
+   "fim": 0.6
+  },
+  {
+   "texto": "eu",
+   "inicio": 0.6,
+   "fim": 0.8
+  },
+  {
+   "texto": "sou",
+   "inicio": 0.8,
+   "fim": 1.0
+  },
+  {
+   "texto": "o",
+   "inicio": 1.0,
+   "fim": 1.1
+  },
+  {
+   "texto": "Tico",
+   "inicio": 1.1,
+   "fim": 1.8,
+   "destaque": true
+  },
+  {
+   "texto": "e",
+   "inicio": 2.6,
+   "fim": 2.8
+  },
+  {
+   "texto": "conto",
+   "inicio": 2.8,
+   "fim": 3.2
+  },
+  {
+   "texto": "histórias",
+   "inicio": 3.2,
+   "fim": 3.9,
+   "destaque": true
+  },
+  {
+   "texto": "de",
+   "inicio": 5.1,
+   "fim": 5.3
+  },
+  {
+   "texto": "grandes",
+   "inicio": 5.3,
+   "fim": 5.8
+  },
+  {
+   "texto": "empresas",
+   "inicio": 5.8,
+   "fim": 6.8,
+   "destaque": true
+  },
+  {
+   "texto": "desde",
+   "inicio": 8.2,
+   "fim": 8.6
+  },
+  {
+   "texto": "o",
+   "inicio": 8.6,
+   "fim": 8.7
+  },
+  {
+   "texto": "começo",
+   "inicio": 8.7,
+   "fim": 9.4,
+   "destaque": true
+  }
+ ]
 }

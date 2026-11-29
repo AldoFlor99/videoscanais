@@ -1,38 +1,69 @@
-import React from 'react';
+import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Mascote, Pose} from './Mascote';
 
-// Um episódio é descrito por um JSON (public/episodios/<slug>.json) que o Diretor de cenas gera.
+// Um episódio é descrito por um JSON (public/episodios/<slug>/episodio.json) que o Diretor de cenas gera.
+// O Tico é o apresentador: aparece em quase todas as cenas, fala (boca sincronizada com a narração)
+// e interage com fotos, números e etiquetas que surgem na tela.
+export type Etiqueta = {texto: string; em: number; x?: number; y?: number; cor?: string}; // em = segundos desde o início da cena
 export type Cena = {
-	inicio: number; // segundos
+	inicio: number; // segundos (absoluto)
 	fim: number;
-	tipo: 'imagem' | 'mascote' | 'numero';
-	imagem?: string; // caminho em public/, ex: "episodios/varig/01.jpg"
-	credito?: string; // atribuição exigida pela licença
+	// imagem: foto em tela cheia (Tico pequeno no canto se mascoteCanto)
+	// quadro: foto num quadro/polaroid e o Tico ao lado apontando com a varinha
+	// numero: número gigante + Tico reagindo
+	// mascote: só o Tico, grande, falando
+	tipo: 'imagem' | 'quadro' | 'numero' | 'mascote';
+	imagem?: string;
+	credito?: string;
 	movimento?: 'zoom-in' | 'zoom-out' | 'pan-esq' | 'pan-dir';
 	pose?: Pose;
 	poseAnterior?: Pose;
-	mascoteCanto?: boolean; // mascote pequeno no canto por cima de uma imagem
-	numero?: string; // tipo "numero": texto grande no centro
-	rotulo?: string; // linha menor abaixo do número
+	varinha?: boolean;
+	mascoteCanto?: boolean;
+	numero?: string;
+	rotulo?: string;
+	legendaQuadro?: string; // texto escrito embaixo da polaroid (ex.: "1927")
+	etiquetas?: Etiqueta[];
 };
 export type Palavra = {texto: string; inicio: number; fim: number; destaque?: boolean};
 export type EpisodioProps = {
-	titulo: string; // gancho fixo no topo nos primeiros segundos
+	titulo: string;
 	audio?: string;
-	cor: string; // cor de destaque do episódio
+	cor: string;
 	cenas: Cena[];
 	palavras: Palavra[];
 	duracao: number;
 };
 
 const FUNDO = '#F4EFE6';
+const FONTE = 'Inter, sans-serif';
+const FalaCtx = createContext<Palavra[]>([]);
+
+// O Tico fala quando há uma palavra sendo dita neste instante (pausas curtas entre palavras não fecham a boca)
+const useFalando = () => {
+	const palavras = useContext(FalaCtx);
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	return {palavras, fps, frame};
+};
+
+const Tico: React.FC<{cena: Cena; tamanho: number; padrao: Pose; varinha?: boolean; espelhado?: boolean}> = ({cena, tamanho, padrao, varinha, espelhado}) => {
+	const {palavras, fps, frame} = useFalando();
+	const t = cena.inicio + frame / fps;
+	const falando = palavras.some((p) => t >= p.inicio - 0.03 && t <= p.fim + 0.08);
+	const entrada = spring({frame, fps, config: {damping: 11}});
+	return (
+		<div style={{transform: `translateY(${(1 - entrada) * 60}px)`}}>
+			<Mascote pose={cena.pose ?? padrao} poseAnterior={cena.poseAnterior} falando={falando} tamanho={tamanho} varinha={varinha ?? cena.varinha} espelhado={espelhado} />
+		</div>
+	);
+};
 
 const Movimento: React.FC<{cena: Cena; children: React.ReactNode}> = ({cena, children}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	const total = (cena.fim - cena.inicio) * fps;
-	const p = frame / total;
+	const p = frame / ((cena.fim - cena.inicio) * fps);
 	let tf = '';
 	switch (cena.movimento ?? 'zoom-in') {
 		case 'zoom-in': tf = `scale(${1.05 + p * 0.15})`; break;
@@ -43,12 +74,43 @@ const Movimento: React.FC<{cena: Cena; children: React.ReactNode}> = ({cena, chi
 	return <AbsoluteFill style={{transform: tf}}>{children}</AbsoluteFill>;
 };
 
+const Etiquetas: React.FC<{lista?: Etiqueta[]; cor: string}> = ({lista, cor}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	if (!lista) return null;
+	return (
+		<>
+			{lista.map((e, i) => {
+				const f = frame - Math.round(e.em * fps);
+				if (f < 0) return null;
+				const s = spring({frame: f, fps, config: {damping: 8, mass: 0.5}});
+				const rot = ((i % 2) * 2 - 1) * 4;
+				return (
+					<div key={i} style={{
+						position: 'absolute', left: `${e.x ?? 50}%`, top: `${e.y ?? 20}%`,
+						transform: `translate(-50%,-50%) scale(${s}) rotate(${rot}deg)`,
+						background: e.cor ?? cor, color: '#111', fontFamily: FONTE, fontWeight: 900, fontSize: 64,
+						padding: '12px 28px', borderRadius: 16, border: '6px solid #111', boxShadow: '8px 8px 0 #111',
+						textTransform: 'uppercase', whiteSpace: 'nowrap',
+					}}>{e.texto}</div>
+				);
+			})}
+		</>
+	);
+};
+
+const Credito: React.FC<{texto?: string; claro?: boolean}> = ({texto, claro}) =>
+	texto ? (
+		<div style={{position: 'absolute', left: 24, bottom: 24, color: claro ? '#fff' : '#333', opacity: 0.8, fontSize: 22, fontFamily: FONTE}}>{texto}</div>
+	) : null;
+
 const CenaView: React.FC<{cena: Cena; cor: string}> = ({cena, cor}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	// corte com "punch": entra levemente maior, sem congelar no fim (o movimento continua até o último frame)
 	const punch = interpolate(frame, [0, 6], [1.06, 1], {extrapolateRight: 'clamp'});
-	const flash = interpolate(frame, [0, 4], [0.35, 0], {extrapolateRight: 'clamp'});
+	const flash = interpolate(frame, [0, 4], [0.3, 0], {extrapolateRight: 'clamp'});
+	const flashEl = <AbsoluteFill style={{backgroundColor: '#fff', opacity: flash}} />;
+
 	if (cena.tipo === 'imagem') {
 		return (
 			<AbsoluteFill style={{backgroundColor: '#000', transform: `scale(${punch})`}}>
@@ -56,40 +118,63 @@ const CenaView: React.FC<{cena: Cena; cor: string}> = ({cena, cor}) => {
 					<Img src={staticFile(cena.imagem!)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 				</Movimento>
 				<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)'}} />
-				{cena.mascoteCanto && (
-					<div style={{position: 'absolute', right: 30, bottom: 150}}>
-						<Mascote pose={cena.pose ?? 'apontando'} poseAnterior={cena.poseAnterior} tamanho={260} />
+				{cena.mascoteCanto !== false && (
+					<div style={{position: 'absolute', right: 10, bottom: 60}}>
+						<Tico cena={cena} tamanho={300} padrao="apontando" espelhado />
 					</div>
 				)}
-				{cena.credito && (
-					<div style={{position: 'absolute', left: 24, bottom: 24, color: '#fff', opacity: 0.75, fontSize: 22, fontFamily: 'Inter, sans-serif'}}>
-						{cena.credito}
+				<Etiquetas lista={cena.etiquetas} cor={cor} />
+				<Credito texto={cena.credito} claro />
+				{flashEl}
+			</AbsoluteFill>
+		);
+	}
+	if (cena.tipo === 'quadro') {
+		const s = spring({frame, fps, config: {damping: 10}});
+		const rot = interpolate(s, [0, 1], [-14, -3]);
+		return (
+			<AbsoluteFill style={{backgroundColor: FUNDO, transform: `scale(${punch})`}}>
+				{/* quadro / polaroid */}
+				<div style={{position: 'absolute', left: 90, top: 300, width: 900, background: '#fff', padding: '28px 28px 90px', boxShadow: '0 25px 50px rgba(0,0,0,0.35)', transform: `rotate(${rot}deg) scale(${s})`, transformOrigin: 'center'}}>
+					<div style={{width: '100%', height: 640, overflow: 'hidden', position: 'relative'}}>
+						<Movimento cena={cena}>
+							<Img src={staticFile(cena.imagem!)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+						</Movimento>
 					</div>
-				)}
-				<AbsoluteFill style={{backgroundColor: '#fff', opacity: flash}} />
+					{cena.legendaQuadro && <div style={{position: 'absolute', bottom: 18, width: 'calc(100% - 56px)', textAlign: 'center', fontFamily: FONTE, fontWeight: 900, fontSize: 54, color: '#111'}}>{cena.legendaQuadro}</div>}
+				</div>
+				{/* Tico apontando para o quadro com a varinha */}
+				<div style={{position: 'absolute', left: 0, top: 1180}}>
+					<Tico cena={cena} tamanho={360} padrao="professor" varinha={cena.varinha ?? true} />
+				</div>
+				<Etiquetas lista={cena.etiquetas} cor={cor} />
+				<Credito texto={cena.credito} />
+				{flashEl}
 			</AbsoluteFill>
 		);
 	}
 	if (cena.tipo === 'numero') {
 		const s = spring({frame, fps, config: {damping: 9}});
 		return (
-			<AbsoluteFill style={{backgroundColor: FUNDO, alignItems: 'center', justifyContent: 'center', transform: `scale(${punch})`}}>
-				<div style={{fontFamily: 'Inter, sans-serif', fontWeight: 900, fontSize: 190, color: cor, transform: `scale(${s})`, textAlign: 'center', lineHeight: 1}}>
-					{cena.numero}
+			<AbsoluteFill style={{backgroundColor: FUNDO, alignItems: 'center', transform: `scale(${punch})`}}>
+				<div style={{marginTop: 420, fontFamily: FONTE, fontWeight: 900, fontSize: 180, color: cor, WebkitTextStroke: '8px #111', paintOrder: 'stroke fill', transform: `scale(${s})`, textAlign: 'center', lineHeight: 1}}>{cena.numero}</div>
+				{cena.rotulo && <div style={{fontFamily: FONTE, fontWeight: 800, fontSize: 60, color: '#111', marginTop: 30, textAlign: 'center', padding: '0 60px'}}>{cena.rotulo}</div>}
+				<div style={{position: 'absolute', right: 30, top: 1250}}>
+					<Tico cena={cena} tamanho={300} padrao="chocado" espelhado />
 				</div>
-				{cena.rotulo && <div style={{fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: 64, color: '#111', marginTop: 30, textAlign: 'center', padding: '0 60px'}}>{cena.rotulo}</div>}
-				<div style={{position: 'absolute', left: 40, bottom: 20}}>
-					<Mascote pose={cena.pose ?? 'chocado'} poseAnterior={cena.poseAnterior} tamanho={300} />
-				</div>
+				<Etiquetas lista={cena.etiquetas} cor={cor} />
+				{flashEl}
 			</AbsoluteFill>
 		);
 	}
 	return (
-		<AbsoluteFill style={{backgroundColor: FUNDO, alignItems: 'center', justifyContent: 'center', transform: `scale(${punch})`}}>
-			<div style={{position: 'absolute', top: 1110, width: 700, height: 8, background: '#111', borderRadius: 4}} />
-			<div style={{position: 'absolute', top: 330}}>
-				<Mascote pose={cena.pose ?? 'explicando'} poseAnterior={cena.poseAnterior} falando tamanho={620} />
+		<AbsoluteFill style={{backgroundColor: FUNDO, alignItems: 'center', transform: `scale(${punch})`}}>
+			<div style={{position: 'absolute', top: 1000, width: 600, height: 8, background: '#111', borderRadius: 4}} />
+			<div style={{position: 'absolute', top: 260}}>
+				<Tico cena={cena} tamanho={500} padrao="explicando" />
 			</div>
+			<Etiquetas lista={cena.etiquetas} cor={cor} />
+			{flashEl}
 		</AbsoluteFill>
 	);
 };
@@ -98,24 +183,23 @@ const Legendas: React.FC<{palavras: Palavra[]; cor: string}> = ({palavras, cor})
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
-	// agrupa em blocos de até 3 palavras e mostra o bloco atual, com a palavra falada em destaque
 	const blocos: Palavra[][] = [];
 	palavras.forEach((p, i) => {
 		if (i % 3 === 0) blocos.push([]);
 		blocos[blocos.length - 1].push(p);
 	});
-	const bloco = blocos.find((b) => t >= b[0].inicio && t < (b[b.length - 1].fim + 0.15));
+	const bloco = blocos.find((b) => t >= b[0].inicio && t < b[b.length - 1].fim + 0.15);
 	if (!bloco) return null;
 	const entrada = spring({frame: frame - Math.round(bloco[0].inicio * fps), fps, config: {damping: 14}});
 	return (
-		<div style={{position: 'absolute', top: 1180, width: '100%', textAlign: 'center', padding: '0 60px', transform: `scale(${0.85 + entrada * 0.15})`}}>
+		<div style={{position: 'absolute', top: 1080, width: '100%', textAlign: 'center', padding: '0 50px', transform: `scale(${0.85 + entrada * 0.15})`}}>
 			{bloco.map((p, i) => {
 				const ativa = t >= p.inicio && t < p.fim + 0.05;
 				return (
 					<span key={i} style={{
-						fontFamily: 'Inter, sans-serif', fontWeight: 900, fontSize: 96, textTransform: 'uppercase',
+						fontFamily: FONTE, fontWeight: 900, fontSize: 92, textTransform: 'uppercase',
 						color: p.destaque ? cor : '#fff', WebkitTextStroke: '10px #000', paintOrder: 'stroke fill',
-						margin: '0 24px', display: 'inline-block', transform: ativa ? 'scale(1.12)' : 'scale(1)',
+						margin: '0 20px', display: 'inline-block', transform: ativa ? 'scale(1.12)' : 'scale(1)',
 					}}>{p.texto}</span>
 				);
 			})}
@@ -128,17 +212,19 @@ export const Episodio: React.FC<EpisodioProps> = ({titulo, audio, cor, cenas, pa
 	const frame = useCurrentFrame();
 	const tituloOp = interpolate(frame, [0, 6, 3 * fps, 3 * fps + 8], [0, 1, 1, 0], {extrapolateRight: 'clamp'});
 	return (
-		<AbsoluteFill style={{backgroundColor: FUNDO}}>
-			{cenas.map((c, i) => (
-				<Sequence key={i} from={Math.round(c.inicio * fps)} durationInFrames={Math.max(1, Math.round((c.fim - c.inicio) * fps))}>
-					<CenaView cena={c} cor={cor} />
-				</Sequence>
-			))}
-			<div style={{position: 'absolute', top: 200, width: '100%', textAlign: 'center', opacity: tituloOp}}>
-				<span style={{background: cor, color: '#111', fontFamily: 'Inter, sans-serif', fontWeight: 900, fontSize: 78, padding: '14px 30px', borderRadius: 18, textTransform: 'uppercase', boxShadow: '0 10px 0 #111'}}>{titulo}</span>
-			</div>
-			<Legendas palavras={palavras} cor={cor} />
-			{audio && <Audio src={staticFile(audio)} />}
-		</AbsoluteFill>
+		<FalaCtx.Provider value={palavras}>
+			<AbsoluteFill style={{backgroundColor: FUNDO}}>
+				{cenas.map((c, i) => (
+					<Sequence key={i} from={Math.round(c.inicio * fps)} durationInFrames={Math.max(1, Math.round((c.fim - c.inicio) * fps))}>
+						<CenaView cena={c} cor={cor} />
+					</Sequence>
+				))}
+				<div style={{position: 'absolute', top: 150, width: '100%', textAlign: 'center', opacity: tituloOp}}>
+					<span style={{background: cor, color: '#111', fontFamily: FONTE, fontWeight: 900, fontSize: 76, padding: '14px 30px', borderRadius: 18, textTransform: 'uppercase', border: '6px solid #111', boxShadow: '0 10px 0 #111'}}>{titulo}</span>
+				</div>
+				<Legendas palavras={palavras} cor={cor} />
+				{audio && <Audio src={staticFile(audio)} />}
+			</AbsoluteFill>
+		</FalaCtx.Provider>
 	);
 };

@@ -10,7 +10,8 @@ export type Pose =
 	| 'pensando'
 	| 'comemorando'
 	| 'cabisbaixo'
-	| 'explicando';
+	| 'explicando'
+	| 'professor';
 
 type Membros = {
 	bracoE: [number, number, number, number]; // ombro->cotovelo->mão (x1,y1 = cotovelo, x2,y2 = mão)
@@ -29,6 +30,7 @@ const POSES: Record<Pose, Membros> = {
 	pensando: {bracoE: [80, 150, 78, 190], bracoD: [130, 140, 108, 78], pernaE: [90, 235, 85, 285], pernaD: [110, 235, 115, 285], cabecaY: 2, boca: 'reta', sobrancelha: -0.5},
 	comemorando: {bracoE: [62, 95, 55, 45], bracoD: [138, 95, 145, 45], pernaE: [85, 235, 75, 280], pernaD: [115, 235, 125, 280], cabecaY: -8, boca: 'sorriso', sobrancelha: 1},
 	cabisbaixo: {bracoE: [85, 160, 88, 200], bracoD: [115, 160, 112, 200], pernaE: [93, 240, 90, 285], pernaD: [107, 240, 110, 285], cabecaY: 10, boca: 'triste', sobrancelha: -1},
+	professor: {bracoE: [75, 150, 88, 185], bracoD: [138, 112, 168, 68], pernaE: [90, 235, 85, 285], pernaD: [110, 235, 115, 285], cabecaY: -3, boca: 'sorriso', sobrancelha: 0.4},
 	explicando: {bracoE: [70, 140, 50, 125], bracoD: [130, 140, 150, 125], pernaE: [90, 235, 85, 285], pernaD: [110, 235, 115, 285], cabecaY: 0, boca: 'sorriso', sobrancelha: 0},
 };
 
@@ -40,7 +42,9 @@ export const Mascote: React.FC<{
 	falando?: boolean;
 	tamanho?: number;
 	cor?: string;
-}> = ({pose, poseAnterior, falando = false, tamanho = 600, cor = '#111'}) => {
+	varinha?: boolean; // varinha de professor na mão direita
+	espelhado?: boolean; // vira o boneco para a esquerda
+}> = ({pose, poseAnterior, falando = false, tamanho = 600, cor = '#111', varinha = false, espelhado = false}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = poseAnterior ? spring({frame, fps, config: {damping: 12, mass: 0.6}}) : 1;
@@ -73,7 +77,7 @@ export const Mascote: React.FC<{
 	const ombro = 110 + resp;
 	const quadril = 210 + resp / 2;
 	return (
-		<svg width={tamanho} height={tamanho * 1.5} viewBox="0 0 200 300" style={{overflow: 'visible'}}>
+		<svg width={tamanho} height={tamanho * 1.5} viewBox="0 0 200 300" style={{overflow: 'visible', transform: espelhado ? 'scaleX(-1)' : undefined}}>
 			<g stroke={cor} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" fill="none">
 				{/* corpo */}
 				<line x1={100} y1={hy + 38} x2={100} y2={quadril} />
@@ -84,6 +88,20 @@ export const Mascote: React.FC<{
 				<polyline points={`100,${quadril} ${m.pernaE[0]},${m.pernaE[1]} ${m.pernaE[2]},${m.pernaE[3]}`} />
 				<polyline points={`100,${quadril} ${m.pernaD[0]},${m.pernaD[1]} ${m.pernaD[2]},${m.pernaD[3]}`} />
 			</g>
+			{varinha && (() => {
+				const [ex, ey, hx, hy2] = m.bracoD;
+				const dx = hx - ex, dy = hy2 - ey; const len = Math.hypot(dx, dy) || 1;
+				const balanco = Math.sin(frame / 6) * 0.08;
+				const ang = Math.atan2(dy, dx) + balanco;
+				const L = 95;
+				const tx = hx + Math.cos(ang) * L, ty = hy2 + Math.sin(ang) * L;
+				return (
+					<g>
+						<line x1={hx - Math.cos(ang) * 10} y1={hy2 - Math.sin(ang) * 10} x2={tx} y2={ty} stroke="#7A4A1E" strokeWidth={5} strokeLinecap="round" />
+						<circle cx={tx} cy={ty} r={5} fill="#E53935" />
+					</g>
+				);
+			})()}
 			{/* gravata amarela (marca fixa) */}
 			<path d={`M100 ${hy + 40} L92 ${hy + 50} L100 ${hy + 95} L108 ${hy + 50} Z`} fill="#FFC400" stroke={cor} strokeWidth={3} />
 			{/* cabeça */}
