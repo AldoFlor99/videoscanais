@@ -1,6 +1,7 @@
 import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Mascote, Pose} from './Mascote';
+import {Camera, Efeito, Efeitos, Fundo, FundoAnimado, PALETA} from './Efeitos';
 
 // Um episódio é descrito por um JSON (public/episodios/<slug>/episodio.json) que o Diretor de cenas gera.
 // O Tico é o apresentador: aparece em quase todas as cenas, fala (boca sincronizada com a narração)
@@ -25,6 +26,10 @@ export type Cena = {
 	rotulo?: string;
 	legendaQuadro?: string; // texto escrito embaixo da polaroid (ex.: "1927")
 	etiquetas?: Etiqueta[];
+	efeitos?: Efeito[]; // dinheiro, moedas, aviao, avioes, queda, subida, carimbo, confete, calendario, alerta
+	textoCarimbo?: string;
+	fundo?: Fundo; // {cor: 0-5, padrao: bolinhas|raios|grade|listras}; padrão automático por cena
+	contagem?: {de: number; ate: number; prefixo?: string; sufixo?: string}; // número que conta na tela
 };
 export type Palavra = {texto: string; inicio: number; fim: number; destaque?: boolean};
 export type EpisodioProps = {
@@ -104,9 +109,15 @@ const Credito: React.FC<{texto?: string; claro?: boolean}> = ({texto, claro}) =>
 		<div style={{position: 'absolute', left: 24, bottom: 24, color: claro ? '#fff' : '#333', opacity: 0.8, fontSize: 22, fontFamily: FONTE}}>{texto}</div>
 	) : null;
 
-const CenaView: React.FC<{cena: Cena; cor: string}> = ({cena, cor}) => {
+const PADROES: Fundo['padrao'][] = ['bolinhas', 'raios', 'grade', 'listras'];
+const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, cor, indice}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
+	const dur = (cena.fim - cena.inicio) * fps;
+	const fundo: Fundo = cena.fundo ?? {cor: indice % 5, padrao: PADROES[indice % 4]};
+	const fundoEl = <FundoAnimado fundo={fundo} />;
+	const escuro = PALETA[fundo.cor % PALETA.length].fundo === '#1E2A44';
+	const fx = <Efeitos lista={cena.efeitos} textoCarimbo={cena.textoCarimbo} />;
 	const punch = interpolate(frame, [0, 6], [1.06, 1], {extrapolateRight: 'clamp'});
 	const flash = interpolate(frame, [0, 4], [0.3, 0], {extrapolateRight: 'clamp'});
 	const flashEl = <AbsoluteFill style={{backgroundColor: '#fff', opacity: flash}} />;
@@ -127,6 +138,7 @@ const CenaView: React.FC<{cena: Cena; cor: string}> = ({cena, cor}) => {
 						<Tico cena={cena} tamanho={300} padrao="apontando" espelhado />
 					</div>
 				)}
+				{fx}
 				<Etiquetas lista={cena.etiquetas} cor={cor} />
 				<Credito texto={cena.credito} claro />
 				{flashEl}
@@ -137,7 +149,9 @@ const CenaView: React.FC<{cena: Cena; cor: string}> = ({cena, cor}) => {
 		const s = spring({frame, fps, config: {damping: 10}});
 		const rot = interpolate(s, [0, 1], [-14, -3]);
 		return (
-			<AbsoluteFill style={{backgroundColor: FUNDO, transform: `scale(${punch})`}}>
+			<AbsoluteFill style={{transform: `scale(${punch})`}}>
+				{fundoEl}
+				<Camera dur={dur} semente={indice}>
 				{/* quadro / polaroid */}
 				<div style={{position: 'absolute', left: 90, top: 300, width: 900, background: '#fff', padding: '28px 28px 90px', boxShadow: '0 25px 50px rgba(0,0,0,0.35)', transform: `rotate(${rot}deg) scale(${s})`, transformOrigin: 'center'}}>
 					<div style={{width: '100%', height: 640, overflow: 'hidden', position: 'relative'}}>
@@ -151,6 +165,8 @@ const CenaView: React.FC<{cena: Cena; cor: string}> = ({cena, cor}) => {
 				<div style={{position: 'absolute', left: 0, top: 1180}}>
 					<Tico cena={cena} tamanho={360} padrao="professor" varinha={cena.varinha ?? true} />
 				</div>
+				</Camera>
+				{fx}
 				<Etiquetas lista={cena.etiquetas} cor={cor} />
 				<Credito texto={cena.credito} />
 				{flashEl}
@@ -159,24 +175,42 @@ const CenaView: React.FC<{cena: Cena; cor: string}> = ({cena, cor}) => {
 	}
 	if (cena.tipo === 'numero') {
 		const s = spring({frame, fps, config: {damping: 9}});
+		let texto = cena.numero;
+		if (cena.contagem) {
+			const c = cena.contagem;
+			const v = interpolate(frame, [4, Math.min(dur - 4, fps * 1.3)], [c.de, c.ate], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+			texto = `${c.prefixo ?? ''}${Math.round(v)}${c.sufixo ?? ''}`;
+		}
 		return (
-			<AbsoluteFill style={{backgroundColor: FUNDO, alignItems: 'center', transform: `scale(${punch})`}}>
-				<div style={{marginTop: 420, fontFamily: FONTE, fontWeight: 900, fontSize: 180, color: cor, WebkitTextStroke: '8px #111', paintOrder: 'stroke fill', transform: `scale(${s})`, textAlign: 'center', lineHeight: 1}}>{cena.numero}</div>
-				{cena.rotulo && <div style={{fontFamily: FONTE, fontWeight: 800, fontSize: 60, color: '#111', marginTop: 30, textAlign: 'center', padding: '0 60px'}}>{cena.rotulo}</div>}
+			<AbsoluteFill style={{transform: `scale(${punch})`}}>
+				{fundoEl}
+				<Camera dur={dur} semente={indice}>
+				<AbsoluteFill style={{alignItems: 'center'}}>
+				<div style={{marginTop: 420, fontFamily: FONTE, fontWeight: 900, fontSize: 180, color: cor, WebkitTextStroke: '8px #111', paintOrder: 'stroke fill', transform: `scale(${s}) rotate(${Math.sin(frame / 10) * 2}deg)`, textAlign: 'center', lineHeight: 1}}>{texto}</div>
+				{cena.rotulo && <div style={{fontFamily: FONTE, fontWeight: 800, fontSize: 60, color: escuro ? '#fff' : '#111', marginTop: 30, textAlign: 'center', padding: '0 60px'}}>{cena.rotulo}</div>}
 				<div style={{position: 'absolute', right: 30, top: 1250}}>
 					<Tico cena={cena} tamanho={300} padrao="chocado" espelhado />
 				</div>
+				</AbsoluteFill>
+				</Camera>
+				{fx}
 				<Etiquetas lista={cena.etiquetas} cor={cor} />
 				{flashEl}
 			</AbsoluteFill>
 		);
 	}
 	return (
-		<AbsoluteFill style={{backgroundColor: FUNDO, alignItems: 'center', transform: `scale(${punch})`}}>
-			<div style={{position: 'absolute', top: 1000, width: 600, height: 8, background: '#111', borderRadius: 4}} />
+		<AbsoluteFill style={{transform: `scale(${punch})`}}>
+			{fundoEl}
+			<Camera dur={dur} semente={indice}>
+			<AbsoluteFill style={{alignItems: 'center'}}>
+			<div style={{position: 'absolute', top: 1000, width: 600, height: 8, background: escuro ? '#fff' : '#111', borderRadius: 4}} />
 			<div style={{position: 'absolute', top: 260}}>
 				<Tico cena={cena} tamanho={500} padrao="explicando" />
 			</div>
+			</AbsoluteFill>
+			</Camera>
+			{fx}
 			<Etiquetas lista={cena.etiquetas} cor={cor} />
 			{flashEl}
 		</AbsoluteFill>
@@ -223,7 +257,7 @@ export const Episodio: React.FC<EpisodioProps> = ({titulo, audio, cor, cenas, pa
 			<AbsoluteFill style={{backgroundColor: FUNDO}}>
 				{cenas.map((c, i) => (
 					<Sequence key={i} from={Math.round(c.inicio * fps)} durationInFrames={Math.max(1, Math.round((c.fim - c.inicio) * fps))}>
-						<CenaView cena={c} cor={cor} />
+						<CenaView cena={c} cor={cor} indice={i} />
 					</Sequence>
 				))}
 				<div style={{position: 'absolute', top: 150, width: '100%', textAlign: 'center', opacity: tituloOp}}>

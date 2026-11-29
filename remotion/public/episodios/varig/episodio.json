@@ -17,7 +17,10 @@
      "y": 20
     }
    ],
-   "poseAnterior": "neutro"
+   "poseAnterior": "neutro",
+   "efeitos": [
+    "moedas"
+   ]
   },
   {
    "inicio": 2.4,
@@ -26,7 +29,10 @@
    "numero": "~R$ 4,5 BI",
    "rotulo": "acordo com o governo",
    "pose": "chocado",
-   "poseAnterior": "explicando"
+   "poseAnterior": "explicando",
+   "efeitos": [
+    "dinheiro"
+   ]
   },
   {
    "inicio": 6.3,
@@ -41,7 +47,10 @@
      "y": 20
     }
    ],
-   "poseAnterior": "chocado"
+   "poseAnterior": "chocado",
+   "efeitos": [
+    "alerta"
+   ]
   },
   {
    "inicio": 8.1,
@@ -51,7 +60,10 @@
    "credito": "Foto: Aero Icarus / CC BY-SA 2.0",
    "movimento": "zoom-in",
    "pose": "apontando",
-   "poseAnterior": "pensando"
+   "poseAnterior": "pensando",
+   "efeitos": [
+    "aviao"
+   ]
   },
   {
    "inicio": 11.4,
@@ -60,7 +72,14 @@
    "numero": "1927",
    "rotulo": "nasce a Varig",
    "pose": "professor",
-   "poseAnterior": "apontando"
+   "poseAnterior": "apontando",
+   "efeitos": [
+    "calendario"
+   ],
+   "contagem": {
+    "de": 1900,
+    "ate": 1927
+   }
   },
   {
    "inicio": 13.5,
@@ -78,7 +97,10 @@
      "y": 18
     }
    ],
-   "poseAnterior": "professor"
+   "poseAnterior": "professor",
+   "efeitos": [
+    "aviao"
+   ]
   },
   {
    "inicio": 16.7,
@@ -105,7 +127,16 @@
    "numero": "+100 AVIÕES",
    "rotulo": "no auge",
    "pose": "comemorando",
-   "poseAnterior": "professor"
+   "poseAnterior": "professor",
+   "efeitos": [
+    "avioes",
+    "subida"
+   ],
+   "contagem": {
+    "de": 0,
+    "ate": 100,
+    "prefixo": "+"
+   }
   },
   {
    "inicio": 23.1,
@@ -127,7 +158,11 @@
      "cor": "#3FA9F5"
     }
    ],
-   "poseAnterior": "comemorando"
+   "poseAnterior": "comemorando",
+   "efeitos": [
+    "alerta",
+    "calendario"
+   ]
   },
   {
    "inicio": 26.5,
@@ -151,7 +186,10 @@
      "y": 30
     }
    ],
-   "poseAnterior": "explicando"
+   "poseAnterior": "explicando",
+   "efeitos": [
+    "queda"
+   ]
   },
   {
    "inicio": 29.8,
@@ -169,7 +207,10 @@
      "y": 20
     }
    ],
-   "poseAnterior": "cabisbaixo"
+   "poseAnterior": "cabisbaixo",
+   "efeitos": [
+    "aviao"
+   ]
   },
   {
    "inicio": 32.0,
@@ -178,7 +219,11 @@
    "numero": "1999",
    "rotulo": "o dólar dispara",
    "pose": "chocado",
-   "poseAnterior": "pensando"
+   "poseAnterior": "pensando",
+   "efeitos": [
+    "moedas",
+    "subida"
+   ]
   },
   {
    "inicio": 35.3,
@@ -187,7 +232,11 @@
    "numero": "2005",
    "rotulo": "recuperação judicial",
    "pose": "cabisbaixo",
-   "poseAnterior": "chocado"
+   "poseAnterior": "chocado",
+   "efeitos": [
+    "alerta",
+    "queda"
+   ]
   },
   {
    "inicio": 38.2,
@@ -204,7 +253,14 @@
      "y": 18
     }
    ],
-   "poseAnterior": "cabisbaixo"
+   "poseAnterior": "cabisbaixo",
+   "efeitos": [
+    "queda"
+   ],
+   "contagem": {
+    "de": 58,
+    "ate": 13
+   }
   },
   {
    "inicio": 42.0,
@@ -222,7 +278,10 @@
      "y": 18
     }
    ],
-   "poseAnterior": "chocado"
+   "poseAnterior": "chocado",
+   "efeitos": [
+    "aviao"
+   ]
   },
   {
    "inicio": 44.1,
@@ -240,7 +299,12 @@
      "cor": "#E53935"
     }
    ],
-   "poseAnterior": "apontando"
+   "poseAnterior": "apontando",
+   "efeitos": [
+    "carimbo",
+    "alerta"
+   ],
+   "textoCarimbo": "FALIU"
   },
   {
    "inicio": 48.4,
@@ -255,7 +319,10 @@
      "y": 18
     }
    ],
-   "poseAnterior": "cabisbaixo"
+   "poseAnterior": "cabisbaixo",
+   "efeitos": [
+    "calendario"
+   ]
   },
   {
    "inicio": 50.5,
@@ -273,7 +340,10 @@
      "y": 20
     }
    ],
-   "poseAnterior": "pensando"
+   "poseAnterior": "pensando",
+   "efeitos": [
+    "confete"
+   ]
   },
   {
    "inicio": 52.9,
@@ -282,7 +352,15 @@
    "numero": "14 ANOS",
    "rotulo": "depois da falência",
    "pose": "pensando",
-   "poseAnterior": "comemorando"
+   "poseAnterior": "comemorando",
+   "efeitos": [
+    "calendario"
+   ],
+   "contagem": {
+    "de": 0,
+    "ate": 14,
+    "sufixo": " ANOS"
+   }
   },
   {
    "inicio": 56.2,
@@ -297,7 +375,10 @@
      "y": 22
     }
    ],
-   "poseAnterior": "pensando"
+   "poseAnterior": "pensando",
+   "efeitos": [
+    "moedas"
+   ]
   },
   {
    "inicio": 58.5,
@@ -306,7 +387,10 @@
    "numero": "~R$ 4,5 BI",
    "rotulo": "mas sem avião nenhum",
    "pose": "cabisbaixo",
-   "poseAnterior": "explicando"
+   "poseAnterior": "explicando",
+   "efeitos": [
+    "dinheiro"
+   ]
   },
   {
    "inicio": 61.8,
@@ -321,7 +405,11 @@
      "y": 18
     }
    ],
-   "poseAnterior": "cabisbaixo"
+   "poseAnterior": "cabisbaixo",
+   "efeitos": [
+    "avioes",
+    "confete"
+   ]
   }
  ],
  "palavras": [

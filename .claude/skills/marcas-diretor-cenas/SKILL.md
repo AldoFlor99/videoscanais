@@ -34,6 +34,13 @@ Não altera a narração. Recebe: roteiro aprovado, tabela de imagens (com créd
 - `etiquetas` (qualquer tipo): selos que pulam na tela, `{"texto":"FALIU","em":0.8,"x":70,"y":20}` (em = segundos desde o início da cena; x/y em %). Use 1–2 por cena nas palavras-chave.
 - Poses: neutro, apontando, professor, chocado, pensando, comemorando, cabisbaixo, explicando. A boca mexe sozinha sempre que há narração.
 
+## Movimento (obrigatório — feedback do usuário: "muito fundo branco, pouca movimentação")
+
+- Câmera e fundo animado já são automáticos em toda cena (deriva/zoom, fundo colorido com padrão que muda por cena). Para forçar um fundo: `"fundo": {"cor": 0-4, "padrao": "bolinhas|raios|grade|listras"}`.
+- **Toda cena precisa de pelo menos um elemento em movimento** além do Tico: `efeitos` (dinheiro, moedas, aviao, avioes, queda, subida, carimbo + textoCarimbo, confete, calendario, alerta) ou `etiquetas`.
+- Ligar o efeito ao que é falado: valor em dinheiro → dinheiro/moedas; crise → queda + alerta; crescimento → subida; anos/tempo → calendario; fim/falência → carimbo; vitória → confete; avião/empresa aérea → aviao.
+- Números que mudam viram `contagem` ({"de": 58, "ate": 13}).
+
 ## Regras de corte
 
 - Cenas **contíguas**: o `fim` de uma = `inicio` da próxima; a última termina em `duracao` (= fim do áudio + 0,4 s). Sem buraco, sem tela parada.

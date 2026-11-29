@@ -1,0 +1,208 @@
+import React from 'react';
+import {AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+
+// Efeitos de movimento reaproveitáveis. Cada cena pode ter um ou mais via "efeitos": ["dinheiro", "aviao", ...]
+export type Efeito = 'dinheiro' | 'moedas' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
+
+// ---------- Fundos ----------
+export const PALETA = [
+	{fundo: '#FFF4D6', padrao: '#F5DFA0'}, // creme
+	{fundo: '#DDF1FF', padrao: '#B5DDF7'}, // céu
+	{fundo: '#FFE1D6', padrao: '#F7BFAA'}, // pêssego
+	{fundo: '#E3F7E1', padrao: '#BCE6B7'}, // menta
+	{fundo: '#ECE4FF', padrao: '#CDBEF5'}, // lavanda
+	{fundo: '#1E2A44', padrao: '#2C3B5E'}, // noite (momentos tensos)
+];
+export type Fundo = {cor: number; padrao: 'bolinhas' | 'raios' | 'grade' | 'listras'};
+
+export const FundoAnimado: React.FC<{fundo: Fundo}> = ({fundo}) => {
+	const frame = useCurrentFrame();
+	const c = PALETA[fundo.cor % PALETA.length];
+	if (fundo.padrao === 'raios') {
+		const rays = Array.from({length: 16});
+		return (
+			<AbsoluteFill style={{backgroundColor: c.fundo, overflow: 'hidden'}}>
+				<svg width={2400} height={2400} viewBox="-1200 -1200 2400 2400" style={{position: 'absolute', left: -660, top: -240, transform: `rotate(${frame * 0.4}deg)`}}>
+					{rays.map((_, i) => {
+						const a1 = (i / rays.length) * Math.PI * 2, a2 = a1 + Math.PI / rays.length;
+						return <path key={i} d={`M0 0 L${Math.cos(a1) * 1700} ${Math.sin(a1) * 1700} L${Math.cos(a2) * 1700} ${Math.sin(a2) * 1700} Z`} fill={c.padrao} opacity={0.7} />;
+					})}
+				</svg>
+			</AbsoluteFill>
+		);
+	}
+	const off = (frame * 1.2) % 120;
+	let bg = '';
+	if (fundo.padrao === 'bolinhas') bg = `radial-gradient(${c.padrao} 14px, transparent 15px)`;
+	if (fundo.padrao === 'grade') bg = `linear-gradient(${c.padrao} 4px, transparent 4px), linear-gradient(90deg, ${c.padrao} 4px, transparent 4px)`;
+	if (fundo.padrao === 'listras') bg = `repeating-linear-gradient(45deg, ${c.padrao} 0 30px, transparent 30px 60px)`;
+	return <AbsoluteFill style={{backgroundColor: c.fundo, backgroundImage: bg, backgroundSize: fundo.padrao === 'listras' ? undefined : '120px 120px', backgroundPosition: `${off}px ${off}px`}} />;
+};
+
+// ---------- Câmera: deriva contínua (zoom + pan leve + leve rotação) ----------
+export const Camera: React.FC<{dur: number; semente: number; children: React.ReactNode}> = ({dur, semente, children}) => {
+	const frame = useCurrentFrame();
+	const p = frame / Math.max(1, dur);
+	const modo = semente % 4;
+	const z = modo === 1 ? 1.12 - p * 0.1 : 1.02 + p * 0.1;
+	const x = modo === 2 ? -20 + p * 40 : modo === 3 ? 20 - p * 40 : 0;
+	const y = Math.sin(frame / 25) * 6;
+	const r = Math.sin(frame / 40 + semente) * 0.6;
+	return <AbsoluteFill style={{transform: `translate(${x}px, ${y}px) scale(${z}) rotate(${r}deg)`}}>{children}</AbsoluteFill>;
+};
+
+// ---------- Elementos ----------
+const Nota: React.FC<{cor?: string}> = ({cor = '#3FAE5A'}) => (
+	<svg width={170} height={85} viewBox="0 0 170 85">
+		<rect x={2} y={2} width={166} height={81} rx={8} fill={cor} stroke="#111" strokeWidth={4} />
+		<rect x={12} y={12} width={146} height={61} rx={4} fill="none" stroke="#1E6B33" strokeWidth={3} />
+		<circle cx={85} cy={42} r={20} fill="#BFE8C8" stroke="#1E6B33" strokeWidth={3} />
+		<text x={85} y={52} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={28} fill="#1E6B33">R$</text>
+	</svg>
+);
+
+const Dinheiro: React.FC<{tipo: 'nota' | 'moeda'}> = ({tipo}) => {
+	const frame = useCurrentFrame();
+	const n = tipo === 'nota' ? 26 : 30;
+	return (
+		<AbsoluteFill style={{pointerEvents: 'none'}}>
+			{Array.from({length: n}).map((_, i) => {
+				const x = random(`x${i}`) * 1080;
+				const atraso = random(`d${i}`) * 40;
+				const vel = 9 + random(`v${i}`) * 10;
+				const f = frame - atraso;
+				if (f < 0) return null;
+				const y = -150 + f * vel;
+				const balanco = Math.sin(f / 8 + i) * 40;
+				const rot = Math.sin(f / 10 + i) * 35 + random(`r${i}`) * 90;
+				return (
+					<div key={i} style={{position: 'absolute', left: x + balanco, top: y, transform: `rotate(${rot}deg) rotateX(${(f * 6 + i * 30) % 360}deg)`}}>
+						{tipo === 'nota' ? <Nota /> : (
+							<svg width={70} height={70}><circle cx={35} cy={35} r={30} fill="#FFC400" stroke="#111" strokeWidth={4} /><text x={35} y={46} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={30}>$</text></svg>
+						)}
+					</div>
+				);
+			})}
+		</AbsoluteFill>
+	);
+};
+
+const Aviaozinho: React.FC<{indice?: number}> = ({indice = 0}) => {
+	const frame = useCurrentFrame();
+	const {durationInFrames} = useVideoConfig();
+	const p = frame / 60;
+	const x = interpolate(p, [0, 1], [-300, 1300]) ;
+	const y = 520 + indice * 220 + Math.sin(frame / 6) * 40;
+	const rot = Math.cos(frame / 6) * 12 - 5;
+	// rastro de fumaça
+	return (
+		<AbsoluteFill style={{pointerEvents: 'none'}}>
+			{Array.from({length: 8}).map((_, i) => (
+				<div key={i} style={{position: 'absolute', left: x - 60 - i * 45, top: 520 + indice * 220 + Math.sin((frame - i * 3) / 6) * 40 + 30, width: 34 - i * 3, height: 34 - i * 3, borderRadius: '50%', background: '#fff', border: '3px solid #111', opacity: 0.8 - i * 0.09}} />
+			))}
+			<svg width={260} height={130} viewBox="0 0 260 130" style={{position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg)`}}>
+				<path d="M20 70 Q130 40 240 62 Q250 70 240 78 Q130 96 20 80 Z" fill="#fff" stroke="#111" strokeWidth={5} />
+				<path d="M110 66 L70 10 L100 10 L160 64 Z" fill="#1F5FBF" stroke="#111" strokeWidth={5} />
+				<path d="M110 82 L80 125 L108 125 L160 80 Z" fill="#1F5FBF" stroke="#111" strokeWidth={5} />
+				<path d="M30 70 L10 30 L40 30 L60 68 Z" fill="#FFC400" stroke="#111" strokeWidth={5} />
+				{[150, 175, 200].map((cx) => <circle key={cx} cx={cx} cy={70} r={6} fill="#9FD3FF" stroke="#111" strokeWidth={2} />)}
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+const Grafico: React.FC<{subindo: boolean}> = ({subindo}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const p = Math.min(1, frame / (fps * 1.4));
+	const pts = subindo ? [[0, 300], [120, 260], [240, 270], [360, 180], [480, 150], [600, 40]] : [[0, 40], [120, 70], [240, 60], [360, 170], [480, 210], [600, 330]];
+	const n = Math.max(1, Math.floor(p * (pts.length - 1)) + 1);
+	const vis = pts.slice(0, n + 1).map((pt, i) => (i === n ? [pts[n - 1][0] + (pt[0] - pts[n - 1][0]) * ((p * (pts.length - 1)) % 1), pts[n - 1][1] + (pt[1] - pts[n - 1][1]) * ((p * (pts.length - 1)) % 1)] : pt));
+	const cor = subindo ? '#2E9E4F' : '#E53935';
+	const ult = vis[vis.length - 1];
+	return (
+		<div style={{position: 'absolute', left: 200, top: 1380, opacity: 0.95}}>
+			<svg width={680} height={380} viewBox="-20 -20 680 380">
+				<line x1={0} y1={340} x2={640} y2={340} stroke="#111" strokeWidth={5} />
+				<line x1={0} y1={0} x2={0} y2={340} stroke="#111" strokeWidth={5} />
+				<polyline points={vis.map((v) => v.join(',')).join(' ')} fill="none" stroke={cor} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
+				<circle cx={ult[0]} cy={ult[1]} r={16} fill={cor} stroke="#111" strokeWidth={4} />
+			</svg>
+		</div>
+	);
+};
+
+const Carimbo: React.FC<{texto?: string}> = ({texto = 'FALIU'}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const f = frame - 8;
+	if (f < 0) return null;
+	const s = interpolate(spring({frame: f, fps, config: {damping: 9, stiffness: 220}}), [0, 1], [3, 1]);
+	const op = interpolate(f, [0, 3], [0, 1], {extrapolateRight: 'clamp'});
+	const tremor = f < 8 ? Math.sin(f * 3) * (8 - f) : 0;
+	return (
+		<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', transform: `translateX(${tremor}px)`}}>
+			<div style={{marginTop: -300, transform: `scale(${s}) rotate(-12deg)`, opacity: op, border: '16px solid #D32F2F', borderRadius: 24, padding: '10px 50px', color: '#D32F2F', fontFamily: 'Inter, sans-serif', fontWeight: 900, fontSize: 170, letterSpacing: 8, background: 'rgba(255,255,255,0.75)'}}>{texto}</div>
+		</AbsoluteFill>
+	);
+};
+
+const Confete: React.FC = () => {
+	const frame = useCurrentFrame();
+	const cores = ['#FFC400', '#E53935', '#1F5FBF', '#2E9E4F', '#9C27B0'];
+	return (
+		<AbsoluteFill style={{pointerEvents: 'none'}}>
+			{Array.from({length: 60}).map((_, i) => {
+				const ang = random(`a${i}`) * Math.PI - Math.PI;
+				const v = 25 + random(`v${i}`) * 30;
+				const x = 540 + Math.cos(ang) * v * frame * 0.6;
+				const y = 900 + Math.sin(ang) * v * frame * 0.6 + frame * frame * 0.35;
+				return <div key={i} style={{position: 'absolute', left: x, top: y, width: 18, height: 30, background: cores[i % cores.length], transform: `rotate(${frame * 12 + i * 40}deg)`}} />;
+			})}
+		</AbsoluteFill>
+	);
+};
+
+const Calendario: React.FC = () => {
+	const frame = useCurrentFrame();
+	return (
+		<AbsoluteFill style={{pointerEvents: 'none'}}>
+			{Array.from({length: 7}).map((_, i) => {
+				const f = frame - i * 5;
+				if (f < 0) return null;
+				return (
+					<div key={i} style={{position: 'absolute', left: 80 + i * 20, top: 1450 + f * f * 0.5, transform: `rotate(${f * 4 - 20}deg)`, width: 150, height: 170, background: '#fff', border: '5px solid #111', borderTop: '34px solid #E53935', borderRadius: 10, fontFamily: 'Inter', fontWeight: 900, fontSize: 70, textAlign: 'center', lineHeight: '130px', opacity: interpolate(f, [0, 30], [1, 0], {extrapolateRight: 'clamp'})}}>{(i * 4 + 3) % 31}</div>
+				);
+			})}
+		</AbsoluteFill>
+	);
+};
+
+const Alerta: React.FC = () => {
+	const frame = useCurrentFrame();
+	const op = 0.18 + Math.abs(Math.sin(frame / 5)) * 0.22;
+	return <AbsoluteFill style={{boxShadow: `inset 0 0 220px 60px rgba(229,57,53,${op})`, pointerEvents: 'none'}} />;
+};
+
+export const Efeitos: React.FC<{lista?: Efeito[]; textoCarimbo?: string}> = ({lista, textoCarimbo}) => {
+	if (!lista?.length) return null;
+	return (
+		<>
+			{lista.map((e, i) => {
+				switch (e) {
+					case 'dinheiro': return <Dinheiro key={i} tipo="nota" />;
+					case 'moedas': return <Dinheiro key={i} tipo="moeda" />;
+					case 'aviao': return <Aviaozinho key={i} />;
+					case 'avioes': return <React.Fragment key={i}><Aviaozinho indice={0} /><Aviaozinho indice={2} /></React.Fragment>;
+					case 'queda': return <Grafico key={i} subindo={false} />;
+					case 'subida': return <Grafico key={i} subindo />;
+					case 'carimbo': return <Carimbo key={i} texto={textoCarimbo} />;
+					case 'confete': return <Confete key={i} />;
+					case 'calendario': return <Calendario key={i} />;
+					case 'alerta': return <Alerta key={i} />;
+					default: return null;
+				}
+			})}
+		</>
+	);
+};
