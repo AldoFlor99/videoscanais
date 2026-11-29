@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 // Efeitos de movimento reaproveitáveis. Cada cena pode ter um ou mais via "efeitos": ["dinheiro", "aviao", ...]
-export type Efeito = 'dinheiro' | 'moedas' | 'dolares' | 'reais' | 'pilha' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
+export type Efeito = 'montanha' | 'dinheiro' | 'moedas' | 'dolares' | 'reais' | 'pilha' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
 
 // ---------- Fundos ----------
 export const PALETA = [
@@ -112,17 +112,17 @@ const CedulasCaindo: React.FC<{src: string; n?: number}> = ({src, n = 18}) => {
 };
 
 // Montinho de cédulas crescendo (camadas empilhando de baixo para cima)
-export const Pilha: React.FC<{src?: string; x?: number; y?: number; camadas?: number}> = ({src = 'elementos/dolar-1.jpg', x = 140, y = 1560, camadas = 16}) => {
+export const Pilha: React.FC<{src?: string; x?: number; y?: number; camadas?: number; atraso?: number; largura?: number}> = ({src = 'elementos/dolar-1.jpg', x = 140, y = 1560, camadas = 16, atraso = 0, largura = 360}) => {
 	const frame = useCurrentFrame();
 	return (
 		<div style={{position: 'absolute', left: x, top: y, pointerEvents: 'none'}}>
 			{Array.from({length: camadas}).map((_, i) => {
-				const f = frame - i * 2.2;
+				const f = frame - atraso - i * 2.2;
 				if (f < 0) return null;
 				const queda = interpolate(f, [0, 6], [-300, 0], {extrapolateRight: 'clamp'});
 				const jitter = (random(`p${i}`) - 0.5) * 30;
 				return (
-					<Img key={i} src={staticFile(src)} style={{position: 'absolute', left: jitter, top: -i * 16 + queda, width: 360, borderRadius: 4, border: '2px solid #2b4a2b', boxShadow: '0 4px 4px rgba(0,0,0,0.3)', transform: `rotate(${(random(`pr${i}`) - 0.5) * 8}deg) skewX(-18deg) scaleY(0.55)`}} />
+					<Img key={i} src={staticFile(src)} style={{position: 'absolute', left: jitter, top: -i * (largura / 22) + queda, width: largura, borderRadius: 4, border: '2px solid #2b4a2b', boxShadow: '0 4px 4px rgba(0,0,0,0.3)', transform: `rotate(${(random(`pr${i}`) - 0.5) * 8}deg) skewX(-18deg) scaleY(0.55)`}} />
 				);
 			})}
 		</div>
@@ -175,26 +175,92 @@ const Aviaozinho: React.FC<{indice?: number}> = ({indice = 0}) => {
 	);
 };
 
+// Gráfico "futurista": painel de vidro translúcido, linha com brilho, área em degradê, ponto pulsando
 const Grafico: React.FC<{subindo: boolean}> = ({subindo}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	const p = Math.min(1, frame / (fps * 1.4));
-	const pts = subindo ? [[0, 300], [120, 260], [240, 270], [360, 180], [480, 150], [600, 40]] : [[0, 40], [120, 70], [240, 60], [360, 170], [480, 210], [600, 330]];
-	const n = Math.max(1, Math.floor(p * (pts.length - 1)) + 1);
-	const vis = pts.slice(0, n + 1).map((pt, i) => (i === n ? [pts[n - 1][0] + (pt[0] - pts[n - 1][0]) * ((p * (pts.length - 1)) % 1), pts[n - 1][1] + (pt[1] - pts[n - 1][1]) * ((p * (pts.length - 1)) % 1)] : pt));
-	const cor = subindo ? '#2E9E4F' : '#E53935';
-	const ult = vis[vis.length - 1];
+	const W = 640, H = 300;
+	const base = subindo ? [0.85, 0.72, 0.76, 0.5, 0.42, 0.12] : [0.12, 0.22, 0.18, 0.55, 0.66, 0.9];
+	const pts = base.map((v, i) => [(i / (base.length - 1)) * W, v * H]);
+	// curva suave (Catmull-Rom -> Bezier)
+	let d = `M${pts[0][0]} ${pts[0][1]}`;
+	for (let i = 0; i < pts.length - 1; i++) {
+		const p0 = pts[i - 1] ?? pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] ?? p2;
+		d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
+	}
+	const prog = interpolate(frame, [4, fps * 1.6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	const ent = spring({frame, fps, config: {damping: 14}});
+	const cor = subindo ? '#22E39A' : '#FF4D6D';
+	const id = subindo ? 'gs' : 'gd';
+	// posição aproximada da ponta
+	const idx = prog * (pts.length - 1);
+	const i0 = Math.min(pts.length - 2, Math.floor(idx)), t = idx - i0;
+	const ponta = [pts[i0][0] + (pts[i0 + 1][0] - pts[i0][0]) * t, pts[i0][1] + (pts[i0 + 1][1] - pts[i0][1]) * t];
+	const pulso = 1 + Math.abs(Math.sin(frame / 6)) * 0.6;
 	return (
-		<div style={{position: 'absolute', left: 200, top: 1380, opacity: 0.95}}>
-			<svg width={680} height={380} viewBox="-20 -20 680 380">
-				<line x1={0} y1={340} x2={640} y2={340} stroke="#111" strokeWidth={5} />
-				<line x1={0} y1={0} x2={0} y2={340} stroke="#111" strokeWidth={5} />
-				<polyline points={vis.map((v) => v.join(',')).join(' ')} fill="none" stroke={cor} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
-				<circle cx={ult[0]} cy={ult[1]} r={16} fill={cor} stroke="#111" strokeWidth={4} />
+		<div style={{position: 'absolute', left: 90, top: 1330, width: 760, height: 400, borderRadius: 36, padding: 40,
+			background: 'linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.15))', border: '2px solid rgba(255,255,255,0.8)',
+			boxShadow: '0 20px 60px rgba(20,30,60,0.25), inset 0 0 40px rgba(255,255,255,0.4)', backdropFilter: 'blur(14px)',
+			transform: `translateY(${(1 - ent) * 120}px)`, opacity: ent,
+			WebkitMaskImage: 'radial-gradient(ellipse 95% 95% at 50% 50%, #000 70%, transparent 100%)'}}>
+			<svg width={W} height={H + 20} viewBox={`0 -10 ${W} ${H + 20}`} style={{overflow: 'visible'}}>
+				<defs>
+					<linearGradient id={`a${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={cor} stopOpacity={0.45} /><stop offset="100%" stopColor={cor} stopOpacity={0} /></linearGradient>
+					<clipPath id={`c${id}`}><rect x={0} y={-20} width={W * prog} height={H + 40} /></clipPath>
+					<filter id={`g${id}`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+				</defs>
+				{[0.25, 0.5, 0.75].map((g) => <line key={g} x1={0} x2={W} y1={g * H} y2={g * H} stroke="rgba(30,40,70,0.15)" strokeWidth={2} strokeDasharray="6 10" />)}
+				<g clipPath={`url(#c${id})`}>
+					<path d={`${d} L${W} ${H} L0 ${H} Z`} fill={`url(#a${id})`} />
+					<path d={d} fill="none" stroke={cor} strokeWidth={9} strokeLinecap="round" filter={`url(#g${id})`} />
+				</g>
+				<circle cx={ponta[0]} cy={ponta[1]} r={14 * pulso} fill={cor} opacity={0.25} />
+				<circle cx={ponta[0]} cy={ponta[1]} r={10} fill="#fff" stroke={cor} strokeWidth={5} />
 			</svg>
 		</div>
 	);
 };
+
+// Frota de aviõezinhos: mostra quantidade. "de" aviões surgem em grade; se "ate" < "de", os excedentes decolam e somem.
+export const Frota: React.FC<{de: number; ate?: number; colunas?: number}> = ({de, ate, colunas = 12}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const tam = 66;
+	const x0 = (1080 - colunas * (tam + 14)) / 2, y0 = 750;
+	const tSurge = fps * 0.9; // tempo para todos surgirem
+	return (
+		<AbsoluteFill style={{pointerEvents: 'none'}}>
+			{Array.from({length: de}).map((_, i) => {
+				const ap = frame - (i / de) * tSurge;
+				if (ap < 0) return null;
+				const s = spring({frame: ap, fps, config: {damping: 12}});
+				const col = i % colunas, lin = Math.floor(i / colunas);
+				let x = x0 + col * (tam + 14), y = y0 + lin * (tam * 0.5 + 8), rot = 0, op = 1;
+				if (ate !== undefined && i >= ate) {
+					const parte = frame - tSurge - fps * 0.2 - ((i - ate) / (de - ate)) * fps * 1.0;
+					if (parte > 0) {
+						const v = parte / fps;
+						x += v * 900; y -= v * 700 + v * v * 300; rot = -25; op = Math.max(0, 1 - v * 1.4);
+					}
+				}
+				return (
+					<div key={i} style={{position: 'absolute', left: x, top: y, transform: `scale(${s}) rotate(${rot}deg)`, opacity: op}}>
+						<AviaoSVG largura={tam} />
+					</div>
+				);
+			})}
+		</AbsoluteFill>
+	);
+};
+
+// "Montanha" de pilhas de cédulas crescendo (para valores bilionários)
+const Montanha: React.FC<{src?: string}> = ({src = 'elementos/real-200.jpg'}) => (
+	<>
+		{[[60, 1700, 14], [300, 1700, 22], [540, 1700, 30], [780, 1700, 18], [180, 1560, 12], [420, 1540, 20], [660, 1560, 10]].map(([x, y, c], i) => (
+			<Pilha key={i} src={src} x={x} y={y} camadas={c} atraso={i * 4} largura={240} />
+		))}
+	</>
+);
 
 const Carimbo: React.FC<{texto?: string}> = ({texto = 'FALIU'}) => {
 	const frame = useCurrentFrame();
@@ -259,6 +325,7 @@ export const Efeitos: React.FC<{lista?: Efeito[]; textoCarimbo?: string}> = ({li
 					case 'dolares': return <React.Fragment key={i}><CedulasCaindo src="elementos/dolar-1.jpg" /><Pilha /></React.Fragment>;
 					case 'reais': return <CedulasCaindo key={i} src="elementos/real-200.jpg" />;
 					case 'pilha': return <FotoDinheiro key={i} />;
+					case 'montanha': return <React.Fragment key={i}><CedulasCaindo src="elementos/real-200.jpg" n={12} /><Montanha /></React.Fragment>;
 					case 'aviao': return <Aviaozinho key={i} />;
 					case 'avioes': return <React.Fragment key={i}><Aviaozinho indice={0} /><Aviaozinho indice={2} /></React.Fragment>;
 					case 'queda': return <Grafico key={i} subindo={false} />;

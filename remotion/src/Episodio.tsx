@@ -1,7 +1,7 @@
 import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Mascote, Pose} from './Mascote';
-import {AviaoSVG, Camera, Efeito, Efeitos, Fundo, FundoAnimado, PALETA, Pilha} from './Efeitos';
+import {AviaoSVG, Camera, Efeito, Efeitos, Frota, Fundo, FundoAnimado, PALETA, Pilha} from './Efeitos';
 
 // Um episódio é descrito por um JSON (public/episodios/<slug>/episodio.json) que o Diretor de cenas gera.
 // O Tico é o apresentador: aparece em quase todas as cenas, fala (boca sincronizada com a narração)
@@ -29,6 +29,7 @@ export type Cena = {
 	efeitos?: Efeito[]; // dinheiro, moedas, aviao, avioes, queda, subida, carimbo, confete, calendario, alerta
 	textoCarimbo?: string;
 	fundo?: Fundo; // {cor: 0-5, padrao: bolinhas|raios|grade|listras}; padrão automático por cena
+	frota?: {de: number; ate?: number; colunas?: number}; // aviõezinhos mostrando quantidade
 	acao?: 'voa-aviao' | 'pula' | 'cai' | 'no-dinheiro'; // o Tico participa da cena
 	contagem?: {de: number; ate: number; prefixo?: string; sufixo?: string}; // número que conta na tela
 };
@@ -67,8 +68,10 @@ const Tico: React.FC<{cena: Cena; tamanho: number; padrao: Pose; varinha?: boole
 		pose = 'comemorando';
 	}
 	if (cena.acao === 'cai') {
-		const q = spring({frame: frame - dur * 0.35, fps, config: {damping: 7, mass: 0.8}});
-		tf += ` translateY(${q * 160}px) rotate(${q * -75}deg)`;
+		const cai = spring({frame: frame - dur * 0.25, fps, config: {damping: 8, mass: 0.7}});
+		const levanta = spring({frame: frame - dur * 0.7, fps, config: {damping: 10}});
+		const q = cai - levanta;
+		tf += ` translateY(${q * 60}px) rotate(${q * -38}deg)`;
 		if (q > 0.3) pose = 'chocado';
 	}
 	return (
@@ -104,7 +107,7 @@ const Etiquetas: React.FC<{lista?: Etiqueta[]; cor: string; evitarCentro?: boole
 				const s = spring({frame: f, fps, config: {damping: 8, mass: 0.5}});
 				const rot = ((i % 2) * 2 - 1) * 4;
 				// nas cenas com o Tico grande no centro, selos vão para os cantos (nunca em cima da cabeça)
-				const ex = evitarCentro ? (i % 2 === 0 ? 30 : 70) : e.x ?? 50;
+				const ex = evitarCentro ? (i % 2 === 0 ? 21 : 79) : e.x ?? 50;
 				const ey = evitarCentro ? 22 + Math.floor(i / 2) * 7 : e.y ?? 20;
 				return (
 					<div key={i} style={{
@@ -126,6 +129,23 @@ const Credito: React.FC<{texto?: string; claro?: boolean}> = ({texto, claro}) =>
 	) : null;
 
 const PADROES: Fundo['padrao'][] = ['bolinhas', 'raios', 'grade', 'listras'];
+const SFX: React.FC<{cena: Cena; indice: number}> = ({cena, indice}) => {
+	const {fps} = useVideoConfig();
+	const fx = cena.efeitos ?? [];
+	const temDinheiro = fx.some((e) => ['dinheiro', 'montanha', 'reais', 'dolares', 'moedas'].includes(e));
+	return (
+		<>
+			{indice > 0 && <Audio src={staticFile('sons/whoosh.wav')} volume={0.12} />}
+			{(cena.etiquetas ?? []).map((e, i) => (
+				<Sequence key={i} from={Math.round(e.em * fps)}><Audio src={staticFile('sons/plim.wav')} volume={0.1} /></Sequence>
+			))}
+			{fx.includes('carimbo') && <Sequence from={8}><Audio src={staticFile('sons/tum.wav')} volume={0.35} /></Sequence>}
+			{temDinheiro && <Sequence from={3}><Audio src={staticFile('sons/dinheiro.wav')} volume={0.12} /></Sequence>}
+			{cena.frota && <Sequence from={2}><Audio src={staticFile('sons/pop.wav')} volume={0.12} /></Sequence>}
+		</>
+	);
+};
+
 const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, cor, indice}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
@@ -194,13 +214,14 @@ const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, co
 		let texto = cena.numero;
 		if (cena.contagem) {
 			const c = cena.contagem;
-			const v = interpolate(frame, [4, Math.min(dur - 4, fps * 1.3)], [c.de, c.ate], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+			const v = interpolate(frame, cena.frota?.ate !== undefined ? [fps * 1.1, fps * 2.4] : [4, Math.min(dur - 4, fps * 1.3)], [c.de, c.ate], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 			texto = `${c.prefixo ?? ''}${Math.round(v)}${c.sufixo ?? ''}`;
 		}
 		return (
 			<AbsoluteFill style={{transform: `scale(${punch})`}}>
 				{fundoEl}
 				{fx}
+				{cena.frota && <Frota {...cena.frota} />}
 				<Camera dur={dur} semente={indice}>
 				<AbsoluteFill style={{alignItems: 'center'}}>
 				<div style={{marginTop: 420, fontFamily: FONTE, fontWeight: 900, fontSize: 180, color: cor, WebkitTextStroke: '8px #111', paintOrder: 'stroke fill', transform: `scale(${s}) rotate(${Math.sin(frame / 10) * 2}deg)`, textAlign: 'center', lineHeight: 1}}>{texto}</div>
@@ -294,6 +315,7 @@ export const Episodio: React.FC<EpisodioProps> = ({titulo, audio, cor, cenas, pa
 				{cenas.map((c, i) => (
 					<Sequence key={i} from={Math.round(c.inicio * fps)} durationInFrames={Math.max(1, Math.round((c.fim - c.inicio) * fps))}>
 						<CenaView cena={c} cor={cor} indice={i} />
+						<SFX cena={c} indice={i} />
 					</Sequence>
 				))}
 				<div style={{position: 'absolute', top: 150, width: '100%', textAlign: 'center', opacity: tituloOp}}>
