@@ -19,7 +19,7 @@
    ],
    "poseAnterior": "neutro",
    "efeitos": [
-    "moedas"
+    "reais"
    ]
   },
   {
@@ -50,7 +50,8 @@
    "poseAnterior": "chocado",
    "efeitos": [
     "alerta"
-   ]
+   ],
+   "acao": "cai"
   },
   {
    "inicio": 8.1,
@@ -221,8 +222,7 @@
    "pose": "chocado",
    "poseAnterior": "pensando",
    "efeitos": [
-    "moedas",
-    "subida"
+    "dolares"
    ]
   },
   {
@@ -377,8 +377,9 @@
    ],
    "poseAnterior": "pensando",
    "efeitos": [
-    "moedas"
-   ]
+    "reais"
+   ],
+   "acao": "no-dinheiro"
   },
   {
    "inicio": 58.5,
@@ -407,9 +408,9 @@
    ],
    "poseAnterior": "cabisbaixo",
    "efeitos": [
-    "avioes",
     "confete"
-   ]
+   ],
+   "acao": "voa-aviao"
   }
  ],
  "palavras": [

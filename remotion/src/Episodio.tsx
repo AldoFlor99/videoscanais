@@ -1,7 +1,7 @@
 import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Mascote, Pose} from './Mascote';
-import {Camera, Efeito, Efeitos, Fundo, FundoAnimado, PALETA} from './Efeitos';
+import {AviaoSVG, Camera, Efeito, Efeitos, Fundo, FundoAnimado, PALETA, Pilha} from './Efeitos';
 
 // Um episódio é descrito por um JSON (public/episodios/<slug>/episodio.json) que o Diretor de cenas gera.
 // O Tico é o apresentador: aparece em quase todas as cenas, fala (boca sincronizada com a narração)
@@ -29,6 +29,7 @@ export type Cena = {
 	efeitos?: Efeito[]; // dinheiro, moedas, aviao, avioes, queda, subida, carimbo, confete, calendario, alerta
 	textoCarimbo?: string;
 	fundo?: Fundo; // {cor: 0-5, padrao: bolinhas|raios|grade|listras}; padrão automático por cena
+	acao?: 'voa-aviao' | 'pula' | 'cai' | 'no-dinheiro'; // o Tico participa da cena
 	contagem?: {de: number; ate: number; prefixo?: string; sufixo?: string}; // número que conta na tela
 };
 export type Palavra = {texto: string; inicio: number; fim: number; destaque?: boolean};
@@ -58,9 +59,21 @@ const Tico: React.FC<{cena: Cena; tamanho: number; padrao: Pose; varinha?: boole
 	const t = cena.inicio + frame / fps;
 	const falando = palavras.some((p) => t >= p.inicio - 0.03 && t <= p.fim + 0.08);
 	const entrada = spring({frame, fps, config: {damping: 11}});
+	const dur = (cena.fim - cena.inicio) * fps;
+	let tf = `translateY(${(1 - entrada) * 60}px)`;
+	let pose: Pose = cena.pose ?? padrao;
+	if (cena.acao === 'pula') {
+		tf += ` translateY(${-Math.abs(Math.sin(frame / 5)) * 110}px)`;
+		pose = 'comemorando';
+	}
+	if (cena.acao === 'cai') {
+		const q = spring({frame: frame - dur * 0.35, fps, config: {damping: 7, mass: 0.8}});
+		tf += ` translateY(${q * 160}px) rotate(${q * -75}deg)`;
+		if (q > 0.3) pose = 'chocado';
+	}
 	return (
-		<div style={{transform: `translateY(${(1 - entrada) * 60}px)`}}>
-			<Mascote pose={cena.pose ?? padrao} poseAnterior={cena.poseAnterior} falando={falando} tamanho={tamanho} varinha={varinha ?? cena.varinha} espelhado={espelhado} />
+		<div style={{transform: tf, transformOrigin: 'bottom center'}}>
+			<Mascote pose={pose} poseAnterior={cena.acao ? undefined : cena.poseAnterior} falando={falando} tamanho={tamanho} varinha={varinha ?? cena.varinha} espelhado={espelhado} />
 		</div>
 	);
 };
@@ -79,7 +92,7 @@ const Movimento: React.FC<{cena: Cena; children: React.ReactNode}> = ({cena, chi
 	return <AbsoluteFill style={{transform: tf}}>{children}</AbsoluteFill>;
 };
 
-const Etiquetas: React.FC<{lista?: Etiqueta[]; cor: string}> = ({lista, cor}) => {
+const Etiquetas: React.FC<{lista?: Etiqueta[]; cor: string; evitarCentro?: boolean}> = ({lista, cor, evitarCentro}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	if (!lista) return null;
@@ -90,9 +103,12 @@ const Etiquetas: React.FC<{lista?: Etiqueta[]; cor: string}> = ({lista, cor}) =>
 				if (f < 0) return null;
 				const s = spring({frame: f, fps, config: {damping: 8, mass: 0.5}});
 				const rot = ((i % 2) * 2 - 1) * 4;
+				// nas cenas com o Tico grande no centro, selos vão para os cantos (nunca em cima da cabeça)
+				const ex = evitarCentro ? (i % 2 === 0 ? 30 : 70) : e.x ?? 50;
+				const ey = evitarCentro ? 22 + Math.floor(i / 2) * 7 : e.y ?? 20;
 				return (
 					<div key={i} style={{
-						position: 'absolute', left: `${e.x ?? 50}%`, top: `${e.y ?? 20}%`,
+						position: 'absolute', left: `${ex}%`, top: `${ey}%`,
 						transform: `translate(-50%,-50%) scale(${s}) rotate(${rot}deg)`,
 						background: e.cor ?? cor, color: '#111', fontFamily: FONTE, fontWeight: 900, fontSize: 64,
 						padding: '12px 28px', borderRadius: 16, border: '6px solid #111', boxShadow: '8px 8px 0 #111',
@@ -184,6 +200,7 @@ const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, co
 		return (
 			<AbsoluteFill style={{transform: `scale(${punch})`}}>
 				{fundoEl}
+				{fx}
 				<Camera dur={dur} semente={indice}>
 				<AbsoluteFill style={{alignItems: 'center'}}>
 				<div style={{marginTop: 420, fontFamily: FONTE, fontWeight: 900, fontSize: 180, color: cor, WebkitTextStroke: '8px #111', paintOrder: 'stroke fill', transform: `scale(${s}) rotate(${Math.sin(frame / 10) * 2}deg)`, textAlign: 'center', lineHeight: 1}}>{texto}</div>
@@ -193,7 +210,6 @@ const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, co
 				</div>
 				</AbsoluteFill>
 				</Camera>
-				{fx}
 				<Etiquetas lista={cena.etiquetas} cor={cor} />
 				{flashEl}
 			</AbsoluteFill>
@@ -202,16 +218,36 @@ const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, co
 	return (
 		<AbsoluteFill style={{transform: `scale(${punch})`}}>
 			{fundoEl}
+			{fx}
 			<Camera dur={dur} semente={indice}>
 			<AbsoluteFill style={{alignItems: 'center'}}>
 			<div style={{position: 'absolute', top: 1000, width: 600, height: 8, background: escuro ? '#fff' : '#111', borderRadius: 4}} />
-			<div style={{position: 'absolute', top: 260}}>
+			{cena.acao === 'no-dinheiro' && <Pilha x={330} y={1010} camadas={22} />}
+			{cena.acao === 'voa-aviao' ? (() => {
+				// avião chega pela esquerda, o Tico pula nele e os dois saem voando pela direita
+				const chega = Math.min(1, frame / (fps * 0.9));
+				const salto = interpolate(frame, [fps * 0.9, fps * 1.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+				const sai = interpolate(frame, [fps * 1.3, dur], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+				const ax = interpolate(chega, [0, 1], [-700, 240]) + sai * 1100;
+				const ay = 900 - sai * 500 + Math.sin(frame / 6) * 15;
+				const tx = salto < 1 ? 290 + salto * 150 : ax + 200;
+				const ty = salto < 1 ? 260 + salto * 435 - Math.sin(salto * Math.PI) * 300 : ay - 205;
+				return (
+					<>
+						<div style={{position: 'absolute', left: ax, top: ay, transform: `rotate(${-sai * 18}deg)`}}><AviaoSVG largura={600} /></div>
+						<div style={{position: 'absolute', left: tx, top: ty, transform: `rotate(${-sai * 18}deg)`}}>
+							<Tico cena={{...cena, pose: salto > 0 ? 'comemorando' : cena.pose}} tamanho={salto >= 1 ? 260 : 500 - salto * 240} padrao="comemorando" />
+						</div>
+					</>
+				);
+			})() : (
+			<div style={{position: 'absolute', top: cena.acao === 'no-dinheiro' ? 140 : 260}}>
 				<Tico cena={cena} tamanho={500} padrao="explicando" />
 			</div>
+			)}
 			</AbsoluteFill>
 			</Camera>
-			{fx}
-			<Etiquetas lista={cena.etiquetas} cor={cor} />
+			<Etiquetas lista={cena.etiquetas} cor={cor} evitarCentro />
 			{flashEl}
 		</AbsoluteFill>
 	);

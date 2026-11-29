@@ -1,8 +1,8 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 // Efeitos de movimento reaproveitáveis. Cada cena pode ter um ou mais via "efeitos": ["dinheiro", "aviao", ...]
-export type Efeito = 'dinheiro' | 'moedas' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
+export type Efeito = 'dinheiro' | 'moedas' | 'dolares' | 'reais' | 'pilha' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
 
 // ---------- Fundos ----------
 export const PALETA = [
@@ -86,6 +86,70 @@ const Dinheiro: React.FC<{tipo: 'nota' | 'moeda'}> = ({tipo}) => {
 		</AbsoluteFill>
 	);
 };
+
+
+// ---------- Dinheiro real (fotos de cédulas de domínio público em public/elementos) ----------
+const CedulasCaindo: React.FC<{src: string; n?: number}> = ({src, n = 18}) => {
+	const frame = useCurrentFrame();
+	return (
+		<AbsoluteFill style={{pointerEvents: 'none'}}>
+			{Array.from({length: n}).map((_, i) => {
+				const x = random(`cx${src}${i}`) * 1000 - 60;
+				const atraso = random(`cd${src}${i}`) * 35;
+				const vel = 8 + random(`cv${src}${i}`) * 9;
+				const f = frame - atraso;
+				if (f < 0) return null;
+				const y = -200 + f * vel;
+				const bal = Math.sin(f / 9 + i) * 50;
+				const rot = Math.sin(f / 11 + i) * 40 + random(`cr${src}${i}`) * 60 - 30;
+				const flip = Math.cos(f / 7 + i);
+				return (
+					<Img key={i} src={staticFile(src)} style={{position: 'absolute', left: x + bal, top: y, width: 260, borderRadius: 6, boxShadow: '4px 6px 10px rgba(0,0,0,0.35)', transform: `rotate(${rot}deg) scaleY(${0.35 + Math.abs(flip) * 0.65})`}} />
+				);
+			})}
+		</AbsoluteFill>
+	);
+};
+
+// Montinho de cédulas crescendo (camadas empilhando de baixo para cima)
+export const Pilha: React.FC<{src?: string; x?: number; y?: number; camadas?: number}> = ({src = 'elementos/dolar-1.jpg', x = 140, y = 1560, camadas = 16}) => {
+	const frame = useCurrentFrame();
+	return (
+		<div style={{position: 'absolute', left: x, top: y, pointerEvents: 'none'}}>
+			{Array.from({length: camadas}).map((_, i) => {
+				const f = frame - i * 2.2;
+				if (f < 0) return null;
+				const queda = interpolate(f, [0, 6], [-300, 0], {extrapolateRight: 'clamp'});
+				const jitter = (random(`p${i}`) - 0.5) * 30;
+				return (
+					<Img key={i} src={staticFile(src)} style={{position: 'absolute', left: jitter, top: -i * 16 + queda, width: 360, borderRadius: 4, border: '2px solid #2b4a2b', boxShadow: '0 4px 4px rgba(0,0,0,0.3)', transform: `rotate(${(random(`pr${i}`) - 0.5) * 8}deg) skewX(-18deg) scaleY(0.55)`}} />
+				);
+			})}
+		</div>
+	);
+};
+
+const FotoDinheiro: React.FC = () => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const s = spring({frame: frame - 6, fps, config: {damping: 10}});
+	return (
+		<div style={{position: 'absolute', left: 90, top: 1330, transform: `scale(${s}) rotate(-6deg)`, background: '#fff', padding: 14, boxShadow: '0 15px 30px rgba(0,0,0,0.35)'}}>
+			<Img src={staticFile('elementos/pilha-dinheiro.jpg')} style={{width: 460, display: 'block'}} />
+		</div>
+	);
+};
+
+// Avião desenhado reaproveitável (o Tico pode montar nele)
+export const AviaoSVG: React.FC<{largura?: number}> = ({largura = 260}) => (
+	<svg width={largura} height={largura / 2} viewBox="0 0 260 130">
+		<path d="M20 70 Q130 40 240 62 Q250 70 240 78 Q130 96 20 80 Z" fill="#fff" stroke="#111" strokeWidth={5} />
+		<path d="M110 66 L70 10 L100 10 L160 64 Z" fill="#1F5FBF" stroke="#111" strokeWidth={5} />
+		<path d="M110 82 L80 125 L108 125 L160 80 Z" fill="#1F5FBF" stroke="#111" strokeWidth={5} />
+		<path d="M30 70 L10 30 L40 30 L60 68 Z" fill="#FFC400" stroke="#111" strokeWidth={5} />
+		{[150, 175, 200].map((cx) => <circle key={cx} cx={cx} cy={70} r={6} fill="#9FD3FF" stroke="#111" strokeWidth={2} />)}
+	</svg>
+);
 
 const Aviaozinho: React.FC<{indice?: number}> = ({indice = 0}) => {
 	const frame = useCurrentFrame();
@@ -190,8 +254,11 @@ export const Efeitos: React.FC<{lista?: Efeito[]; textoCarimbo?: string}> = ({li
 		<>
 			{lista.map((e, i) => {
 				switch (e) {
-					case 'dinheiro': return <Dinheiro key={i} tipo="nota" />;
+					case 'dinheiro': return <React.Fragment key={i}><CedulasCaindo src="elementos/real-200.jpg" /><FotoDinheiro /></React.Fragment>;
 					case 'moedas': return <Dinheiro key={i} tipo="moeda" />;
+					case 'dolares': return <React.Fragment key={i}><CedulasCaindo src="elementos/dolar-1.jpg" /><Pilha /></React.Fragment>;
+					case 'reais': return <CedulasCaindo key={i} src="elementos/real-200.jpg" />;
+					case 'pilha': return <FotoDinheiro key={i} />;
 					case 'aviao': return <Aviaozinho key={i} />;
 					case 'avioes': return <React.Fragment key={i}><Aviaozinho indice={0} /><Aviaozinho indice={2} /></React.Fragment>;
 					case 'queda': return <Grafico key={i} subindo={false} />;
