@@ -1,0 +1,15 @@
+# Créditos de imagens — Varig
+
+| cena | arquivo | o que mostra | fonte URL | licença | crédito na tela | observação |
+|---|---|---|---|---|---|---|
+| 1 | 01-dornier-wal-atlantico.jpg | Hidroavião Dornier Wal "Atlântico" (D-1012), 1ª aeronave da Varig, ancorado na água | https://commons.wikimedia.org/wiki/File:Dornier_Do_J_Wal_%22Atlantico%22.jpg | CC BY-SA 4.0 (declarado) | Foto: Maumana / CC BY-SA 4.0 | 1600x910, P&B. ATENÇÃO: foto de época enviada como "own work" — autoria duvidosa; provavelmente PD por idade, mas usar com cautela |
+| 2 | 02-boeing-747-varig-1988.jpg | Boeing 747-341 PP-VOC da Varig no pátio (1988), cauda com rosa-dos-ventos | https://commons.wikimedia.org/wiki/File:VARIG_Boeing_747-341;_PP-VOC,_August_1988_DDW_(4708456795).jpg | CC BY-SA 2.0 | Foto: Aero Icarus / CC BY-SA 2.0 | 1600 px, horizontal; recorte central para 9:16 pega fuselagem |
+| 3 | 03-md11-varig-1998.jpg | MD-11 PP-VPN da Varig em voo, Frankfurt 1998 | https://commons.wikimedia.org/wiki/File:19at_-_VARIG_MD-11;_PP-VPN@FRA;02.04.1998_(5327307664).jpg | CC BY-SA 2.0 | Foto: Aero Icarus / CC BY-SA 2.0 | céu branco; bom para pan horizontal |
+| 3/6 | 04-dc10-varig-1995.jpg | DC-10-30 PP-VMA da Varig em Zurique 1995, contêineres Varig; rosa-dos-ventos na cauda | https://commons.wikimedia.org/wiki/File:VARIG_DC-10-30;_PP-VMA@ZRH;23.12.1995_(6172033529).jpg | CC BY-SA 2.0 | Foto: Aero Icarus / CC BY-SA 2.0 | serve também p/ tema "logo na cauda" (recorte na cauda) |
+| 5/7 | 05-varig-aeroporto-poa-2010.jpg | Boeing 737-800 PR-VBK "Varig" (fase Gol) taxiando em Porto Alegre, 2010 | https://commons.wikimedia.org/wiki/File:Varig_(4654029743)_(2).jpg | CC BY 2.0 | Foto: Leandro Ciuffo / CC BY 2.0 | pintura nova (pós-2007, marca sob a Gol) — não usar como Varig antiga |
+| 6/7 | 06-cauda-estrela-varig.jpg | Cauda de 737 PR-VBF com a estrela da "nova Varig", Guarulhos 2012 | https://commons.wikimedia.org/wiki/File:PR-VBF_Boeing_737_Varig_Tail_(8181549173).jpg | CC BY-SA 3.0 | Foto: Aeroprints.com / CC BY-SA 3.0 | VERTICAL (ideal 9:16). Estrela da era Gol, não a rosa-dos-ventos clássica |
+| 7 | 07-gol-737-800.jpg | Nariz de Boeing 737-800 (Gol) no finger | https://commons.wikimedia.org/wiki/File:Boeing_737-800_(Gol)_(8373690521).jpg | CC BY 2.0 | Foto: Joao Carlos Medau / CC BY 2.0 | marca Gol não aparece claramente (só "GUM"/737-800) |
+| 9 | 09-rubem-berta-1961.jpg | Retrato de Ruben Berta, março 1961 | https://commons.wikimedia.org/wiki/File:Rubem_Berta,_1961.tif | Domínio público | Foto: Arquivo Nacional (Correio da Manhã) | vertical 1600x2180, ótimo p/ 9:16 |
+
+Sem imagem adequada (sugerir TICO ou NÚMERO): tema 4 (aviões parados 2005–06), tema 5 (balcão de check-in), Otto Ernst Meyer.
+Encontrada mas não baixada (rate-limit 429 do Wikimedia): galpão Varig no Aeroporto São João, Porto Alegre, 1930 — Domínio público — https://commons.wikimedia.org/wiki/File:Porto_Alegre_Aeroporto_S%C3%A3o_Jo%C3%A3o_Galp%C3%A3o_Varig_1930.jpg ; abrigo de passageiros Varig em Pelotas, anos 1920 — DP — https://commons.wikimedia.org/wiki/File:Pelotas_Abrigo_de_passageiros_Varigacervo_Paulo_Franke_d%C3%A9cada_1920.jpg

@@ -114,9 +114,13 @@ const CenaView: React.FC<{cena: Cena; cor: string}> = ({cena, cor}) => {
 	if (cena.tipo === 'imagem') {
 		return (
 			<AbsoluteFill style={{backgroundColor: '#000', transform: `scale(${punch})`}}>
-				<Movimento cena={cena}>
-					<Img src={staticFile(cena.imagem!)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-				</Movimento>
+				{/* fundo: a mesma foto desfocada; frente: a foto inteira (serve para foto horizontal em tela vertical) */}
+				<Img src={staticFile(cena.imagem!)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(40px) brightness(0.55)', transform: 'scale(1.2)'}} />
+				<div style={{position: 'absolute', top: 280, left: 0, width: '100%', height: 760, overflow: 'hidden'}}>
+					<Movimento cena={cena}>
+						<Img src={staticFile(cena.imagem!)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+					</Movimento>
+				</div>
 				<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)'}} />
 				{cena.mascoteCanto !== false && (
 					<div style={{position: 'absolute', right: 10, bottom: 60}}>
@@ -184,8 +188,11 @@ const Legendas: React.FC<{palavras: Palavra[]; cor: string}> = ({palavras, cor})
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
 	const blocos: Palavra[][] = [];
+	// blocos de até 3 palavras, quebrando também em pausas (fim de frase), para não misturar frases
 	palavras.forEach((p, i) => {
-		if (i % 3 === 0) blocos.push([]);
+		const ant = palavras[i - 1];
+		const atual = blocos[blocos.length - 1];
+		if (!atual || atual.length >= 3 || (ant && p.inicio - ant.fim > 0.22)) blocos.push([]);
 		blocos[blocos.length - 1].push(p);
 	});
 	const bloco = blocos.find((b) => t >= b[0].inicio && t < b[b.length - 1].fim + 0.15);
