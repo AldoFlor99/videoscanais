@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Modelo de Short vertical. window.seek(t) desenha o quadro do instante t. -->
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#111}canvas{display:block;max-height:100vh}</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { spring, clamp, seeded, HEAVY } from './lib/motion.js';
+
+const W = 1080, H = 1920, DUR = 15;
+const SAFE = { top: 180, bottom: 420, side: 80, right: 200 }; // fora da interface do Shorts
+const g = document.getElementById('c').getContext('2d');
+const BG = '#111111', INK = '#F2EFE8', ACCENT = '#FF5A36';
+
+const SCENES = [
+  { from: 0, to: 3, draw(t) {            // gancho: texto cinético
+    const s = spring(t - 0.05, ...HEAVY);
+    g.save(); g.translate(W / 2, H * 0.42); g.scale(0.7 + 0.3 * s, 0.7 + 0.3 * s);
+    g.globalAlpha = clamp(t * 6);
+    g.fillStyle = INK; g.font = '800 170px Inter, sans-serif'; g.textAlign = 'center';
+    g.fillText('E SE...?', 0, 0);
+    g.fillStyle = ACCENT; g.fillRect(-300 * s, 40, 600 * s, 16);
+    g.restore();
+  }},
+  { from: 3, to: 6, draw(t) {            // grade com atraso escalonado
+    const r = seeded(7);
+    for (let i = 0; i < 40; i++) {
+      const x = (i % 5) * 190 + 160, y = Math.floor(i / 5) * 160 + 400;
+      const s = spring(t - i * 0.025 - r() * 0.08, 260, 20);
+      g.fillStyle = i % 6 ? INK : ACCENT;
+      g.fillRect(x - 55 * s, y - 55 * s, 110 * s, 110 * s);
+    }
+  }},
+  // ... o Claude acrescenta aqui um objeto por plano
+];
+
+function draw(t) {
+  g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  for (const s of SCENES) if (t >= s.from && t < s.to) s.draw(t - s.from);
+}
+window.seek = (t) => { draw(t); return true; };
+
+// Prévia ao vivo no navegador normal; desligada no render invisível
+if (!navigator.webdriver) {
+  const t0 = performance.now();
+  (function loop() { draw(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })();
+}
+</script>
