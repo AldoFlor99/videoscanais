@@ -115,14 +115,15 @@ const Bloco3: React.FC<{inicio: number}> = ({inicio}) => {
 // Bloco 4 (8,1–11,3): frase deslizando em linhas + AVIÃO com sublinhado desenhando e ponto de interrogação
 const Bloco4: React.FC<{palavras: P[]; inicio: number}> = ({palavras, inicio}) => {
 	const t = useT() + inicio;
-	const ps = palavras.filter((p) => p.inicio >= 8.1 && p.inicio < 11.1);
-	const linhas = [ps.slice(0, 4), ps.slice(4, 8), ps.slice(8)];
+	// regra: no máximo 3 linhas na tela. "E ele explica" fica só na voz; a tela mostra o essencial.
+	const ps = palavras.filter((p) => p.inicio >= 8.85 && p.inicio < 11.1);
+	const linhas = [ps.slice(0, 3), ps.slice(3, 6), ps.slice(6)];
 	const sub = mola(t - 10.75, ...RAPIDO);
 	return (
 		<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', padding: 60}}>
 			{linhas.map((l, li) => (
 				<div key={li} style={{textAlign: 'center', lineHeight: 1.1, marginBottom: 10}}>
-					{l.map((p, i) => <Palavra key={i} p={p} t={t} tamanho={/AVI/i.test(p.texto) ? 170 : 96} cor={/AVI/i.test(p.texto) ? '#2563EB' : TINTA} />)}
+					{l.map((p, i) => <Palavra key={i} p={p} t={t} tamanho={li === 2 ? 150 : 92} cor={li === 2 ? '#2563EB' : TINTA} />)}
 				</div>
 			))}
 			<svg width={560} height={40}>

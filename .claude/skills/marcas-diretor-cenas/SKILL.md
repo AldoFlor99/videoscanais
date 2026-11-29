@@ -41,6 +41,12 @@ Não altera a narração. Recebe: roteiro aprovado, tabela de imagens (com créd
 - Ligar o efeito ao que é falado: valor em dinheiro → dinheiro/moedas; crise → queda + alerta; crescimento → subida; anos/tempo → calendario; fim/falência → carimbo; vitória → confete; avião/empresa aérea → aviao.
 - Números que mudam viram `contagem` ({"de": 58, "ate": 13}).
 
+## Texto na tela (feedback do usuário)
+
+- **No máximo 3 linhas de texto na tela ao mesmo tempo** (somando legenda, número e selo). Texto demais trava o motion e enche a tela.
+- A tela mostra só o essencial da frase; o resto fica na voz. Ex.: voz "E ele explica por que você não vê mais esse avião" → tela "POR QUE VOCÊ / NÃO VÊ MAIS / ESSE AVIÃO".
+- Técnicas aprovadas (protótipo `remotion/src/TextoCinetico.tsx`): palavra caindo com mola, marca-texto que se desenha, número em roleta, palavra gigante em cascata de letras, sublinhado que se desenha, transições empurrar/círculo (sem clarão branco).
+
 ## Regras de corte
 
 - Cenas **contíguas**: o `fim` de uma = `inicio` da próxima; a última termina em `duracao` (= fim do áudio + 0,4 s). Sem buraco, sem tela parada.
