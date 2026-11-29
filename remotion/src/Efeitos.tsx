@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 // Efeitos de movimento reaproveitáveis. Cada cena pode ter um ou mais via "efeitos": ["dinheiro", "aviao", ...]
-export type Efeito = 'misterio' | 'montanha' | 'dinheiro' | 'moedas' | 'dolares' | 'reais' | 'pilha' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
+export type Efeito = 'chinelos' | 'parede-chinelos' | 'mapa' | 'misterio' | 'montanha' | 'dinheiro' | 'moedas' | 'dolares' | 'reais' | 'pilha' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
 
 // ---------- Fundos ----------
 export const PALETA = [
@@ -201,6 +201,70 @@ const Misterio: React.FC = () => {
 	);
 };
 
+
+// Chinelo de dedo desenhado (vista de cima): sola colorida + tiras em V
+export const ChineloSVG: React.FC<{cor: string; tira: string; largura?: number}> = ({cor, tira, largura = 120}) => (
+	<svg width={largura} height={largura * 2.2} viewBox="0 0 100 220">
+		<path d="M50 6 C78 6 90 40 86 80 C83 110 76 130 78 160 C80 196 66 214 50 214 C34 214 20 196 22 160 C24 130 17 110 14 80 C10 40 22 6 50 6 Z" fill={cor} stroke="#111" strokeWidth={5} />
+		<path d="M50 6 C74 8 84 38 80 78 C78 104 71 126 73 158 C75 190 63 206 50 206" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth={6} />
+		<path d="M18 92 Q34 70 50 46 Q66 70 82 92" fill="none" stroke={tira} strokeWidth={11} strokeLinecap="round" />
+		<circle cx={50} cy={46} r={6} fill={tira} stroke="#111" strokeWidth={3} />
+	</svg>
+);
+const CORES_CHINELO = [['#FFD23F', '#1B4DA8'], ['#EE4266', '#FFFFFF'], ['#1B4DA8', '#FFFFFF'], ['#3BCEAC', '#0E7C66'], ['#F4F4F1', '#1B4DA8'], ['#FF8C42', '#111111'], ['#9B5DE5', '#FFD23F'], ['#00BBF9', '#FFFFFF']];
+const ChinelosCaindo: React.FC<{n?: number}> = ({n = 22}) => {
+	const frame = useCurrentFrame();
+	return (
+		<AbsoluteFill style={{pointerEvents: 'none'}}>
+			{Array.from({length: n}).map((_, i) => {
+				const [c, t] = CORES_CHINELO[i % CORES_CHINELO.length];
+				const x = random(`hx${i}`) * 1000 - 40;
+				const f = frame - random(`hd${i}`) * 30;
+				if (f < 0) return null;
+				const y = -300 + f * (9 + random(`hv${i}`) * 9);
+				const rot = random(`hr${i}`) * 360 + f * (random(`hw${i}`) - 0.5) * 8;
+				return <div key={i} style={{position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg)`, filter: 'drop-shadow(4px 8px 6px rgba(0,0,0,0.25))'}}><ChineloSVG cor={c} tira={t} largura={90 + random(`hs${i}`) * 50} /></div>;
+			})}
+		</AbsoluteFill>
+	);
+};
+// Parede de chinelos: grade enchendo em cascata (para "variedade de cores" / escala)
+const ParedeChinelos: React.FC = () => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const col = 8, lin = 4;
+	return (
+		<div style={{position: 'absolute', left: 60, top: 1330, width: 960, display: 'flex', flexWrap: 'wrap', gap: 6, pointerEvents: 'none'}}>
+			{Array.from({length: col * lin}).map((_, i) => {
+				const [c, t] = CORES_CHINELO[(i * 3) % CORES_CHINELO.length];
+				const sp = spring({frame: frame - i * 1.5, fps, config: {damping: 10}});
+				return <div key={i} style={{width: 114, display: 'flex', justifyContent: 'center', transform: `scale(${sp}) rotate(${(i % 2 ? 1 : -1) * 6}deg)`}}><ChineloSVG cor={c} tira={t} largura={58} /></div>;
+			})}
+		</div>
+	);
+};
+// Mapa-múndi estilizado: globo com pontos acendendo um a um (países)
+const Mapa: React.FC<{n?: number}> = ({n = 100}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const giro = frame * 0.6;
+	return (
+		<div style={{position: 'absolute', left: 190, top: 1300, width: 700, height: 520, pointerEvents: 'none'}}>
+			<svg width={700} height={520} viewBox="-350 -260 700 520">
+				<ellipse cx={0} cy={0} rx={330} ry={240} fill="#DDF1FF" stroke="#1B4DA8" strokeWidth={6} />
+				{[-160, -80, 0, 80, 160].map((y) => <ellipse key={y} cx={0} cy={y} rx={Math.sqrt(1 - (y / 240) ** 2) * 330} ry={6} fill="none" stroke="#9CC7F0" strokeWidth={2} />)}
+				{[0, 1, 2, 3].map((k) => { const fase = ((giro + k * 45) % 180) / 180; return <ellipse key={k} cx={0} cy={0} rx={Math.abs(Math.cos(fase * Math.PI)) * 330} ry={240} fill="none" stroke="#9CC7F0" strokeWidth={2} />; })}
+				{Array.from({length: n}).map((_, i) => {
+					const a = random(`ma${i}`) * Math.PI * 2, r = Math.sqrt(random(`mr${i}`)) * 0.92;
+					const x = Math.cos(a) * r * 330, y = Math.sin(a) * r * 240;
+					const sp = spring({frame: frame - (i / n) * fps * 1.6, fps, config: {damping: 9}});
+					return <circle key={i} cx={x} cy={y} r={9 * sp} fill={CORES_CHINELO[i % CORES_CHINELO.length][0]} stroke="#111" strokeWidth={2} />;
+				})}
+			</svg>
+		</div>
+	);
+};
+
 const Aviaozinho: React.FC<{indice?: number}> = ({indice = 0}) => {
 	const frame = useCurrentFrame();
 	const {durationInFrames} = useVideoConfig();
@@ -379,6 +443,9 @@ export const Efeitos: React.FC<{lista?: Efeito[]; textoCarimbo?: string; grafico
 					case 'moedas': return <Dinheiro key={i} tipo="moeda" />;
 					case 'dolares': return <React.Fragment key={i}><SpritesCaindo /><SpritePop src="14-monte-macos" x={40} y={1420} w={430} atraso={6} /><SpritePop src="19-bloco-macos" x={520} y={1360} w={300} atraso={14} /><SpritePop src="17-rolos-notas-3" x={300} y={1560} w={260} atraso={22} /></React.Fragment>;
 					case 'reais': return <CedulasCaindo key={i} src="elementos/real-200.jpg" />;
+					case 'chinelos': return <ChinelosCaindo key={i} />;
+					case 'parede-chinelos': return <ParedeChinelos key={i} />;
+					case 'mapa': return <Mapa key={i} />;
 					case 'misterio': return <Misterio key={i} />;
 					case 'pilha': return <FotoDinheiro key={i} />;
 					case 'montanha': return <React.Fragment key={i}><CedulasCaindo src="elementos/real-200.jpg" n={10} /><Montanha /></React.Fragment>;

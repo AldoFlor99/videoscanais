@@ -162,7 +162,7 @@ const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, co
 	const escuro = PALETA[fundo.cor % PALETA.length].fundo === '#1E2A44';
 	const fx = <Efeitos lista={cena.efeitos} textoCarimbo={cena.textoCarimbo} grafico={cena.grafico} />;
 	const punch = interpolate(frame, [0, 6], [1.06, 1], {extrapolateRight: 'clamp'});
-	const flash = interpolate(frame, [0, 4], [0.3, 0], {extrapolateRight: 'clamp'});
+	const flash = 0; // clarão branco removido (causava a piscada)
 	const flashEl = <AbsoluteFill style={{backgroundColor: '#fff', opacity: flash}} />;
 
 	if (cena.tipo === 'video') {
@@ -295,31 +295,36 @@ const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, co
 	);
 };
 
-const Legendas: React.FC<{palavras: Palavra[]; cor: string}> = ({palavras, cor}) => {
+// Legendas cinéticas (estilo aprovado no protótipo TextoCinetico): cada palavra cai com mola no instante em que é
+// dita; palavra-chave ganha marca-texto que se desenha por trás. Blocos de até 3 palavras (nunca mais de 2 linhas).
+// @ts-ignore
+import {spring as mola} from './molas.js';
+const Legendas: React.FC<{palavras: Palavra[]; cor: string; estilo?: 'cinetico' | 'classico'}> = ({palavras, cor, estilo = 'cinetico'}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
 	const blocos: Palavra[][] = [];
-	// blocos de até 3 palavras, quebrando também em pausas (fim de frase), para não misturar frases
 	palavras.forEach((p, i) => {
 		const ant = palavras[i - 1];
 		const atual = blocos[blocos.length - 1];
 		if (!atual || atual.length >= 3 || (ant && p.inicio - ant.fim > 0.22)) blocos.push([]);
 		blocos[blocos.length - 1].push(p);
 	});
-	const bloco = blocos.find((b) => t >= b[0].inicio && t < b[b.length - 1].fim + 0.15);
+	const bloco = blocos.find((b) => t >= b[0].inicio - 0.05 && t < b[b.length - 1].fim + 0.15);
 	if (!bloco) return null;
-	const entrada = spring({frame: frame - Math.round(bloco[0].inicio * fps), fps, config: {damping: 14}});
 	return (
-		<div style={{position: 'absolute', top: 1080, width: '100%', textAlign: 'center', padding: '0 50px', transform: `scale(${0.85 + entrada * 0.15})`}}>
+		<div style={{position: 'absolute', top: 1080, width: '100%', textAlign: 'center', padding: '0 50px'}}>
 			{bloco.map((p, i) => {
-				const ativa = t >= p.inicio && t < p.fim + 0.05;
+				const s = estilo === 'cinetico' ? mola(t - p.inicio + 0.06, 220, 12) : 1;
+				const marca = p.destaque ? mola(t - p.inicio - 0.05, 320, 30) : 0;
+				const op = Math.min(1, Math.max(0, (t - p.inicio + 0.06) / 0.05));
 				return (
-					<span key={i} style={{
-						fontFamily: FONTE, fontWeight: 900, fontSize: 92, textTransform: 'uppercase',
-						color: p.destaque ? cor : '#fff', WebkitTextStroke: '10px #000', paintOrder: 'stroke fill',
-						margin: '0 20px', display: 'inline-block', transform: ativa ? 'scale(1.12)' : 'scale(1)',
-					}}>{p.texto}</span>
+					<span key={i} style={{display: 'inline-block', position: 'relative', margin: '0 18px', opacity: estilo === 'cinetico' ? op : 1,
+						transform: `translateY(${(1 - s) * -90}px) rotate(${(1 - s) * -7}deg)`}}>
+						{p.destaque && <span style={{position: 'absolute', left: -14, right: -14, top: '16%', bottom: '6%', background: cor, transform: `scaleX(${marca}) skewX(-8deg)`, transformOrigin: 'left center', borderRadius: 12, border: '5px solid #000'}} />}
+						<span style={{position: 'relative', fontFamily: FONTE, fontWeight: 900, fontSize: 92, textTransform: 'uppercase',
+							color: p.destaque ? '#111' : '#fff', WebkitTextStroke: p.destaque ? '0px' : '10px #000', paintOrder: 'stroke fill'}}>{p.texto}</span>
+					</span>
 				);
 			})}
 		</div>
