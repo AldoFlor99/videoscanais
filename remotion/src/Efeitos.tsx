@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 // Efeitos de movimento reaproveitáveis. Cada cena pode ter um ou mais via "efeitos": ["dinheiro", "aviao", ...]
-export type Efeito = 'chinelos' | 'parede-chinelos' | 'mapa' | 'misterio' | 'montanha' | 'dinheiro' | 'moedas' | 'dolares' | 'reais' | 'pilha' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
+export type Efeito = 'vhs' | 'play' | 'chinelos' | 'parede-chinelos' | 'mapa' | 'misterio' | 'montanha' | 'dinheiro' | 'moedas' | 'dolares' | 'reais' | 'pilha' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
 
 // ---------- Fundos ----------
 export const PALETA = [
@@ -285,6 +285,48 @@ export const ChineloHeroi: React.FC<{c: ChineloCfg}> = ({c}) => {
 	);
 };
 
+
+// Fita VHS desenhada
+export const VhsSVG: React.FC<{largura?: number; etiqueta?: string}> = ({largura = 220, etiqueta = '#FFC400'}) => (
+	<svg width={largura} height={largura * 0.56} viewBox="0 0 220 124">
+		<rect x={3} y={3} width={214} height={118} rx={10} fill="#1C1C22" stroke="#111" strokeWidth={5} />
+		<rect x={30} y={14} width={160} height={34} rx={4} fill={etiqueta} stroke="#111" strokeWidth={3} />
+		<rect x={52} y={60} width={116} height={46} rx={8} fill="#2E2E36" stroke="#111" strokeWidth={3} />
+		<circle cx={80} cy={83} r={15} fill="#EDEDED" stroke="#111" strokeWidth={3} /><circle cx={80} cy={83} r={5} fill="#111" />
+		<circle cx={140} cy={83} r={15} fill="#EDEDED" stroke="#111" strokeWidth={3} /><circle cx={140} cy={83} r={5} fill="#111" />
+	</svg>
+);
+const VhsCaindo: React.FC<{n?: number}> = ({n = 16}) => {
+	const frame = useCurrentFrame();
+	const cores = ['#FFC400', '#1B4DA8', '#E53935', '#F4F4F1'];
+	return (
+		<AbsoluteFill style={{pointerEvents: 'none'}}>
+			{Array.from({length: n}).map((_, i) => {
+				const x = random(`vx${i}`) * 960 - 60;
+				const f = frame - random(`vd${i}`) * 30;
+				if (f < 0) return null;
+				const y = -200 + f * (10 + random(`vv${i}`) * 8);
+				const rot = random(`vr${i}`) * 80 - 40 + f * (random(`vw${i}`) - 0.5) * 5;
+				return <div key={i} style={{position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg)`, filter: 'drop-shadow(4px 8px 6px rgba(0,0,0,0.3))'}}><VhsSVG largura={170 + random(`vs${i}`) * 60} etiqueta={cores[i % cores.length]} /></div>;
+			})}
+		</AbsoluteFill>
+	);
+};
+// Botão de play gigante (streaming) pulsando
+const Play: React.FC = () => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const s = spring({frame, fps, config: {damping: 9}}) * (1 + Math.sin(frame / 6) * 0.04);
+	return (
+		<div style={{position: 'absolute', left: 0, right: 0, top: 1300, display: 'flex', justifyContent: 'center', pointerEvents: 'none'}}>
+			<svg width={420} height={420} viewBox="0 0 100 100" style={{transform: `scale(${s})`, filter: 'drop-shadow(0 16px 18px rgba(0,0,0,0.3))'}}>
+				<circle cx={50} cy={50} r={46} fill="#E50914" stroke="#111" strokeWidth={3} />
+				<path d="M40 30 L72 50 L40 70 Z" fill="#fff" stroke="#111" strokeWidth={2.5} strokeLinejoin="round" />
+			</svg>
+		</div>
+	);
+};
+
 const Aviaozinho: React.FC<{indice?: number}> = ({indice = 0}) => {
 	const frame = useCurrentFrame();
 	const {durationInFrames} = useVideoConfig();
@@ -463,6 +505,8 @@ export const Efeitos: React.FC<{lista?: Efeito[]; textoCarimbo?: string; grafico
 					case 'moedas': return <Dinheiro key={i} tipo="moeda" />;
 					case 'dolares': return <React.Fragment key={i}><SpritesCaindo /><SpritePop src="14-monte-macos" x={40} y={1420} w={430} atraso={6} /><SpritePop src="19-bloco-macos" x={520} y={1360} w={300} atraso={14} /><SpritePop src="17-rolos-notas-3" x={300} y={1560} w={260} atraso={22} /></React.Fragment>;
 					case 'reais': return <CedulasCaindo key={i} src="elementos/real-200.jpg" />;
+					case 'vhs': return <VhsCaindo key={i} />;
+					case 'play': return <Play key={i} />;
 					case 'chinelos': return <ChinelosCaindo key={i} />;
 					case 'parede-chinelos': return <ParedeChinelos key={i} />;
 					case 'mapa': return <Mapa key={i} />;
