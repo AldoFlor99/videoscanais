@@ -31,7 +31,7 @@
    "pose": "chocado",
    "poseAnterior": "explicando",
    "efeitos": [
-    "dinheiro"
+    "montanha"
    ]
   },
   {
@@ -129,14 +129,14 @@
    "rotulo": "no auge",
    "pose": "comemorando",
    "poseAnterior": "professor",
-   "efeitos": [
-    "avioes",
-    "subida"
-   ],
+   "efeitos": [],
    "contagem": {
     "de": 0,
     "ate": 100,
     "prefixo": "+"
+   },
+   "frota": {
+    "de": 100
    }
   },
   {
@@ -245,19 +245,13 @@
    "numero": "58 → 13",
    "rotulo": "aviões em poucos meses",
    "pose": "chocado",
-   "etiquetas": [
-    {
-     "texto": "58 → 13",
-     "em": 2.8,
-     "x": 70,
-     "y": 18
-    }
-   ],
    "poseAnterior": "cabisbaixo",
-   "efeitos": [
-    "queda"
-   ],
+   "efeitos": [],
    "contagem": {
+    "de": 58,
+    "ate": 13
+   },
+   "frota": {
     "de": 58,
     "ate": 13
    }
@@ -290,15 +284,7 @@
    "numero": "2010",
    "rotulo": "falência decretada",
    "pose": "cabisbaixo",
-   "etiquetas": [
-    {
-     "texto": "FALIU",
-     "em": 2.7,
-     "x": 70,
-     "y": 22,
-     "cor": "#E53935"
-    }
-   ],
+   "etiquetas": [],
    "poseAnterior": "apontando",
    "efeitos": [
     "carimbo",
@@ -390,7 +376,7 @@
    "pose": "cabisbaixo",
    "poseAnterior": "explicando",
    "efeitos": [
-    "dinheiro"
+    "montanha"
    ]
   },
   {
