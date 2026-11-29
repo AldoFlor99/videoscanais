@@ -1,7 +1,7 @@
 import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Mascote, Pose} from './Mascote';
-import {AviaoSVG, Camera, Efeito, Efeitos, Frota, Fundo, FundoAnimado, PALETA, Pilha} from './Efeitos';
+import {AviaoSVG, ChineloCfg, ChineloHeroi, Camera, Efeito, Efeitos, Frota, Fundo, FundoAnimado, PALETA, Pilha} from './Efeitos';
 
 // Um episódio é descrito por um JSON (public/episodios/<slug>/episodio.json) que o Diretor de cenas gera.
 // O Tico é o apresentador: aparece em quase todas as cenas, fala (boca sincronizada com a narração)
@@ -33,6 +33,7 @@ export type Cena = {
 	grafico?: {titulo?: string; inicio?: string; fim?: string};
 	fundo?: Fundo; // {cor: 0-5, padrao: bolinhas|raios|grade|listras}; padrão automático por cena
 	frota?: {de: number; ate?: number; colunas?: number}; // aviõezinhos mostrando quantidade
+	chinelo?: ChineloCfg; // chinelo grande na parte de baixo da cena
 	acao?: 'voa-aviao' | 'pula' | 'cai' | 'no-dinheiro'; // o Tico participa da cena
 	contagem?: {de: number; ate: number; prefixo?: string; sufixo?: string}; // número que conta na tela
 };
@@ -112,7 +113,7 @@ const Etiquetas: React.FC<{lista?: Etiqueta[]; cor: string; evitarCentro?: boole
 				// nas cenas com o Tico grande no centro, selos vão para os cantos (nunca em cima da cabeça)
 				// cenas com o Tico grande: selos no topo, encostados nas laterais (nunca cortados, nunca na cabeça)
 				const lado = i % 2 === 0 ? 'esq' : 'dir';
-				const topoPx = 110 + Math.floor(i / 2) * 120;
+				const topoPx = 110 + i * 125;
 				return (
 					<div key={i} style={{
 						position: 'absolute',
@@ -160,7 +161,7 @@ const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, co
 	const fundo: Fundo = cena.fundo ?? {cor: indice % 5, padrao: PADROES[indice % 4]};
 	const fundoEl = <FundoAnimado fundo={fundo} />;
 	const escuro = PALETA[fundo.cor % PALETA.length].fundo === '#1E2A44';
-	const fx = <Efeitos lista={cena.efeitos} textoCarimbo={cena.textoCarimbo} grafico={cena.grafico} />;
+	const fx = <>{cena.chinelo && <ChineloHeroi c={cena.chinelo} />}<Efeitos lista={cena.efeitos} textoCarimbo={cena.textoCarimbo} grafico={cena.grafico} /></>;
 	const punch = interpolate(frame, [0, 6], [1.06, 1], {extrapolateRight: 'clamp'});
 	const flash = 0; // clarão branco removido (causava a piscada)
 	const flashEl = <AbsoluteFill style={{backgroundColor: '#fff', opacity: flash}} />;

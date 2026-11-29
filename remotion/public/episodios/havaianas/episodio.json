@@ -1,0 +1,1123 @@
+{
+ "titulo": "DE POBRE A LUXO?",
+ "audio": "episodios/havaianas/narracao.mp3",
+ "cor": "#FFD23F",
+ "duracao": 54.6,
+ "cenas": [
+  {
+   "inicio": 0,
+   "fim": 3.3,
+   "tipo": "quadro",
+   "pose": "professor",
+   "etiquetas": [],
+   "imagem": "episodios/havaianas/01-havaianas-branca-azul.jpg",
+   "credito": "Foto: Moacir Ximenes / domínio público",
+   "legendaQuadro": "o clássico"
+  },
+  {
+   "inicio": 3.3,
+   "fim": 6.3,
+   "tipo": "numero",
+   "numero": "+100",
+   "rotulo": "países",
+   "contagem": {
+    "de": 0,
+    "ate": 100,
+    "prefixo": "+"
+   },
+   "efeitos": [
+    "mapa"
+   ],
+   "pose": "chocado"
+  },
+  {
+   "inicio": 6.3,
+   "fim": 10.3,
+   "tipo": "mascote",
+   "pose": "pensando",
+   "chinelo": {
+    "cor": "#FFD23F",
+    "tira": "#1B4DA8",
+    "cicla": true
+   },
+   "etiquetas": [
+    {
+     "texto": "MEXER NA COR",
+     "em": 2.4
+    }
+   ]
+  },
+  {
+   "inicio": 10.3,
+   "fim": 12.45,
+   "tipo": "numero",
+   "numero": "1962",
+   "rotulo": "nasce a Havaianas",
+   "contagem": {
+    "de": 1900,
+    "ate": 1962
+   },
+   "efeitos": [
+    "calendario"
+   ],
+   "pose": "explicando"
+  },
+  {
+   "inicio": 12.45,
+   "fim": 17.45,
+   "tipo": "mascote",
+   "pose": "professor",
+   "chinelo": {
+    "cor": "#F4F4F1",
+    "tira": "#1B4DA8",
+    "de": {
+     "cor": "#D9B26F",
+     "tira": "#7A5A2E"
+    },
+    "aos": 3.6
+   },
+   "etiquetas": [
+    {
+     "texto": "PALHA",
+     "em": 2.9
+    },
+    {
+     "texto": "BORRACHA",
+     "em": 4.3
+    }
+   ]
+  },
+  {
+   "inicio": 17.45,
+   "fim": 19.95,
+   "tipo": "imagem",
+   "pose": "comemorando",
+   "etiquetas": [
+    {
+     "texto": "AOS MONTES",
+     "em": 0.4,
+     "x": 50,
+     "y": 20
+    }
+   ],
+   "imagem": "episodios/havaianas/09-chinelos-coloridos.jpg",
+   "credito": "Foto: Jairo / CC BY 2.0",
+   "movimento": "zoom-in"
+  },
+  {
+   "inicio": 19.95,
+   "fim": 25.85,
+   "tipo": "numero",
+   "numero": "ANOS 80",
+   "rotulo": "lista de produtos essenciais",
+   "efeitos": [
+    "moedas"
+   ],
+   "etiquetas": [
+    {
+     "texto": "ARROZ",
+     "em": 4.8,
+     "x": 25,
+     "y": 64
+    },
+    {
+     "texto": "FEIJÃO",
+     "em": 5.1,
+     "x": 72,
+     "y": 64
+    },
+    {
+     "texto": "+ CHINELO",
+     "em": 5.5,
+     "x": 50,
+     "y": 74
+    }
+   ],
+   "pose": "pensando"
+  },
+  {
+   "inicio": 25.85,
+   "fim": 28.15,
+   "tipo": "mascote",
+   "acao": "cai",
+   "pose": "cabisbaixo",
+   "chinelo": {
+    "cor": "#9AA0A8",
+    "tira": "#555B63"
+   },
+   "efeitos": [
+    "alerta"
+   ],
+   "etiquetas": [
+    {
+     "texto": "POBREZA",
+     "em": 1.2
+    }
+   ]
+  },
+  {
+   "inicio": 28.15,
+   "fim": 31.55,
+   "tipo": "numero",
+   "numero": "ANOS 90",
+   "rotulo": "vendas em queda",
+   "efeitos": [
+    "queda",
+    "alerta"
+   ],
+   "grafico": {
+    "titulo": "VENDAS",
+    "inicio": "ANOS 80",
+    "fim": "INÍCIO DOS 90"
+   },
+   "pose": "cabisbaixo"
+  },
+  {
+   "inicio": 31.55,
+   "fim": 33.5,
+   "tipo": "numero",
+   "numero": "1994",
+   "rotulo": "a virada",
+   "contagem": {
+    "de": 1962,
+    "ate": 1994
+   },
+   "efeitos": [
+    "calendario"
+   ],
+   "pose": "chocado"
+  },
+  {
+   "inicio": 33.5,
+   "fim": 37.4,
+   "tipo": "quadro",
+   "pose": "professor",
+   "etiquetas": [
+    {
+     "texto": "UMA COR SÓ",
+     "em": 2.0,
+     "x": 70,
+     "y": 12
+    }
+   ],
+   "imagem": "episodios/havaianas/03-parede-loja-colorida.jpg",
+   "credito": "Foto: Wikimedia Commons / CC BY-SA 4.0",
+   "legendaQuadro": "Havaianas Top"
+  },
+  {
+   "inicio": 37.4,
+   "fim": 39.5,
+   "tipo": "numero",
+   "numero": "8 CORES",
+   "rotulo": "e mais cara",
+   "efeitos": [
+    "parede-chinelos"
+   ],
+   "pose": "comemorando"
+  },
+  {
+   "inicio": 39.5,
+   "fim": 41.45,
+   "tipo": "mascote",
+   "acao": "pula",
+   "efeitos": [
+    "confete"
+   ],
+   "etiquetas": [
+    {
+     "texto": "FAMOSOS",
+     "em": 0.9
+    }
+   ]
+  },
+  {
+   "inicio": 41.45,
+   "fim": 46.05,
+   "tipo": "numero",
+   "numero": "1998",
+   "rotulo": "Copa do Mundo",
+   "efeitos": [
+    "aviao"
+   ],
+   "chinelo": {
+    "cor": "#1E9E4A",
+    "tira": "#FFD23F"
+   },
+   "pose": "comemorando",
+   "etiquetas": [
+    {
+     "texto": "PARA O MUNDO",
+     "em": 3.0,
+     "x": 50,
+     "y": 36
+    }
+   ]
+  },
+  {
+   "inicio": 46.05,
+   "fim": 49.9,
+   "tipo": "numero",
+   "numero": "~200 MI",
+   "rotulo": "pares por ano",
+   "efeitos": [
+    "subida"
+   ],
+   "grafico": {
+    "titulo": "PARES POR ANO",
+    "inicio": "1962",
+    "fim": "HOJE"
+   },
+   "pose": "chocado"
+  },
+  {
+   "inicio": 49.9,
+   "fim": 54.6,
+   "tipo": "imagem",
+   "pose": "apontando",
+   "etiquetas": [
+    {
+     "texto": "POBRE?",
+     "em": 2.3,
+     "x": 30,
+     "y": 18
+    },
+    {
+     "texto": "LUXO?",
+     "em": 3.4,
+     "x": 70,
+     "y": 18
+    }
+   ],
+   "imagem": "episodios/havaianas/05-loja-havaianas.jpg",
+   "credito": "Foto: Jothefiredragon / CC0",
+   "movimento": "pan-esq",
+   "efeitos": [
+    "chinelos"
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "texto": "Esse",
+   "inicio": 0.0,
+   "fim": 0.24,
+   "destaque": false
+  },
+  {
+   "texto": "chinelo",
+   "inicio": 0.24,
+   "fim": 0.8,
+   "destaque": false
+  },
+  {
+   "texto": "já",
+   "inicio": 0.8,
+   "fim": 0.88,
+   "destaque": false
+  },
+  {
+   "texto": "foi",
+   "inicio": 0.88,
+   "fim": 1.04,
+   "destaque": false
+  },
+  {
+   "texto": "chamado",
+   "inicio": 1.04,
+   "fim": 1.52,
+   "destaque": false
+  },
+  {
+   "texto": "de",
+   "inicio": 1.52,
+   "fim": 1.68,
+   "destaque": false
+  },
+  {
+   "texto": "chinelo",
+   "inicio": 1.68,
+   "fim": 2.32,
+   "destaque": false
+  },
+  {
+   "texto": "de",
+   "inicio": 2.32,
+   "fim": 2.4,
+   "destaque": false
+  },
+  {
+   "texto": "pobre",
+   "inicio": 2.56,
+   "fim": 3.04,
+   "destaque": true
+  },
+  {
+   "texto": "Hoje",
+   "inicio": 3.44,
+   "fim": 3.84,
+   "destaque": false
+  },
+  {
+   "texto": "ele",
+   "inicio": 3.84,
+   "fim": 3.92,
+   "destaque": false
+  },
+  {
+   "texto": "é",
+   "inicio": 3.92,
+   "fim": 3.92,
+   "destaque": false
+  },
+  {
+   "texto": "vendido",
+   "inicio": 3.92,
+   "fim": 4.4,
+   "destaque": false
+  },
+  {
+   "texto": "em",
+   "inicio": 4.4,
+   "fim": 4.48,
+   "destaque": false
+  },
+  {
+   "texto": "mais",
+   "inicio": 4.48,
+   "fim": 4.8,
+   "destaque": false
+  },
+  {
+   "texto": "de",
+   "inicio": 4.8,
+   "fim": 4.96,
+   "destaque": false
+  },
+  {
+   "texto": "100",
+   "inicio": 4.96,
+   "fim": 5.44,
+   "destaque": true
+  },
+  {
+   "texto": "países",
+   "inicio": 5.44,
+   "fim": 6.08,
+   "destaque": true
+  },
+  {
+   "texto": "e",
+   "inicio": 6.4,
+   "fim": 6.4,
+   "destaque": false
+  },
+  {
+   "texto": "a",
+   "inicio": 6.4,
+   "fim": 6.48,
+   "destaque": false
+  },
+  {
+   "texto": "virada",
+   "inicio": 6.48,
+   "fim": 6.88,
+   "destaque": false
+  },
+  {
+   "texto": "começou",
+   "inicio": 6.88,
+   "fim": 7.36,
+   "destaque": false
+  },
+  {
+   "texto": "com",
+   "inicio": 7.36,
+   "fim": 7.52,
+   "destaque": false
+  },
+  {
+   "texto": "uma",
+   "inicio": 7.52,
+   "fim": 7.68,
+   "destaque": false
+  },
+  {
+   "texto": "ideia",
+   "inicio": 7.68,
+   "fim": 8.0,
+   "destaque": false
+  },
+  {
+   "texto": "simples",
+   "inicio": 8.0,
+   "fim": 8.64,
+   "destaque": false
+  },
+  {
+   "texto": "mexer",
+   "inicio": 8.88,
+   "fim": 9.44,
+   "destaque": false
+  },
+  {
+   "texto": "na",
+   "inicio": 9.44,
+   "fim": 9.52,
+   "destaque": false
+  },
+  {
+   "texto": "cor",
+   "inicio": 9.68,
+   "fim": 10.0,
+   "destaque": true
+  },
+  {
+   "texto": "1962",
+   "inicio": 10.4,
+   "fim": 12.24,
+   "destaque": true
+  },
+  {
+   "texto": "a",
+   "inicio": 12.56,
+   "fim": 12.56,
+   "destaque": false
+  },
+  {
+   "texto": "Alpargatas",
+   "inicio": 12.56,
+   "fim": 13.36,
+   "destaque": false
+  },
+  {
+   "texto": "cria",
+   "inicio": 13.36,
+   "fim": 13.6,
+   "destaque": false
+  },
+  {
+   "texto": "um",
+   "inicio": 13.6,
+   "fim": 13.6,
+   "destaque": false
+  },
+  {
+   "texto": "chinelo",
+   "inicio": 13.6,
+   "fim": 14.0,
+   "destaque": false
+  },
+  {
+   "texto": "inspirado",
+   "inicio": 14.0,
+   "fim": 14.56,
+   "destaque": false
+  },
+  {
+   "texto": "na",
+   "inicio": 14.56,
+   "fim": 14.64,
+   "destaque": false
+  },
+  {
+   "texto": "sandália",
+   "inicio": 14.64,
+   "fim": 15.04,
+   "destaque": false
+  },
+  {
+   "texto": "japonesa",
+   "inicio": 15.04,
+   "fim": 15.52,
+   "destaque": false
+  },
+  {
+   "texto": "de",
+   "inicio": 15.52,
+   "fim": 15.68,
+   "destaque": false
+  },
+  {
+   "texto": "palha",
+   "inicio": 15.68,
+   "fim": 16.16,
+   "destaque": false
+  },
+  {
+   "texto": "só",
+   "inicio": 16.32,
+   "fim": 16.56,
+   "destaque": false
+  },
+  {
+   "texto": "que",
+   "inicio": 16.56,
+   "fim": 16.64,
+   "destaque": false
+  },
+  {
+   "texto": "de",
+   "inicio": 16.64,
+   "fim": 16.72,
+   "destaque": false
+  },
+  {
+   "texto": "borracha",
+   "inicio": 16.72,
+   "fim": 17.28,
+   "destaque": true
+  },
+  {
+   "texto": "barata",
+   "inicio": 17.52,
+   "fim": 18.16,
+   "destaque": false
+  },
+  {
+   "texto": "e",
+   "inicio": 18.24,
+   "fim": 18.4,
+   "destaque": false
+  },
+  {
+   "texto": "vendida",
+   "inicio": 18.4,
+   "fim": 18.88,
+   "destaque": false
+  },
+  {
+   "texto": "aos",
+   "inicio": 18.88,
+   "fim": 19.12,
+   "destaque": false
+  },
+  {
+   "texto": "montes",
+   "inicio": 19.12,
+   "fim": 19.76,
+   "destaque": false
+  },
+  {
+   "texto": "Nos",
+   "inicio": 20.08,
+   "fim": 20.24,
+   "destaque": false
+  },
+  {
+   "texto": "anos",
+   "inicio": 20.24,
+   "fim": 20.4,
+   "destaque": false
+  },
+  {
+   "texto": "80",
+   "inicio": 20.4,
+   "fim": 20.96,
+   "destaque": false
+  },
+  {
+   "texto": "segundo",
+   "inicio": 21.04,
+   "fim": 21.36,
+   "destaque": false
+  },
+  {
+   "texto": "a",
+   "inicio": 21.36,
+   "fim": 21.36,
+   "destaque": false
+  },
+  {
+   "texto": "imprensa",
+   "inicio": 21.36,
+   "fim": 21.84,
+   "destaque": false
+  },
+  {
+   "texto": "entrou",
+   "inicio": 22.08,
+   "fim": 22.32,
+   "destaque": false
+  },
+  {
+   "texto": "na",
+   "inicio": 22.32,
+   "fim": 22.48,
+   "destaque": false
+  },
+  {
+   "texto": "lista",
+   "inicio": 22.48,
+   "fim": 22.72,
+   "destaque": false
+  },
+  {
+   "texto": "de",
+   "inicio": 22.72,
+   "fim": 22.88,
+   "destaque": false
+  },
+  {
+   "texto": "produtos",
+   "inicio": 22.88,
+   "fim": 23.36,
+   "destaque": false
+  },
+  {
+   "texto": "essenciais",
+   "inicio": 23.36,
+   "fim": 24.24,
+   "destaque": true
+  },
+  {
+   "texto": "junto",
+   "inicio": 24.24,
+   "fim": 24.56,
+   "destaque": false
+  },
+  {
+   "texto": "com",
+   "inicio": 24.56,
+   "fim": 24.72,
+   "destaque": false
+  },
+  {
+   "texto": "arroz",
+   "inicio": 24.72,
+   "fim": 25.12,
+   "destaque": false
+  },
+  {
+   "texto": "e",
+   "inicio": 25.12,
+   "fim": 25.2,
+   "destaque": false
+  },
+  {
+   "texto": "feijão",
+   "inicio": 25.2,
+   "fim": 25.6,
+   "destaque": false
+  },
+  {
+   "texto": "Só",
+   "inicio": 25.92,
+   "fim": 26.24,
+   "destaque": false
+  },
+  {
+   "texto": "que",
+   "inicio": 26.24,
+   "fim": 26.32,
+   "destaque": false
+  },
+  {
+   "texto": "virou",
+   "inicio": 26.32,
+   "fim": 26.56,
+   "destaque": false
+  },
+  {
+   "texto": "sinônimo",
+   "inicio": 26.56,
+   "fim": 27.12,
+   "destaque": false
+  },
+  {
+   "texto": "de",
+   "inicio": 27.12,
+   "fim": 27.2,
+   "destaque": false
+  },
+  {
+   "texto": "pobreza",
+   "inicio": 27.2,
+   "fim": 27.92,
+   "destaque": true
+  },
+  {
+   "texto": "e",
+   "inicio": 28.24,
+   "fim": 28.48,
+   "destaque": false
+  },
+  {
+   "texto": "no",
+   "inicio": 28.56,
+   "fim": 28.64,
+   "destaque": false
+  },
+  {
+   "texto": "começo",
+   "inicio": 28.64,
+   "fim": 29.12,
+   "destaque": false
+  },
+  {
+   "texto": "dos",
+   "inicio": 29.12,
+   "fim": 29.28,
+   "destaque": false
+  },
+  {
+   "texto": "anos",
+   "inicio": 29.28,
+   "fim": 29.52,
+   "destaque": false
+  },
+  {
+   "texto": "90",
+   "inicio": 29.52,
+   "fim": 30.0,
+   "destaque": false
+  },
+  {
+   "texto": "as",
+   "inicio": 30.24,
+   "fim": 30.4,
+   "destaque": false
+  },
+  {
+   "texto": "vendas",
+   "inicio": 30.4,
+   "fim": 30.72,
+   "destaque": false
+  },
+  {
+   "texto": "caíram",
+   "inicio": 30.72,
+   "fim": 31.2,
+   "destaque": true
+  },
+  {
+   "texto": "Em",
+   "inicio": 31.68,
+   "fim": 31.84,
+   "destaque": false
+  },
+  {
+   "texto": "1994",
+   "inicio": 31.84,
+   "fim": 32.64,
+   "destaque": true
+  },
+  {
+   "texto": "chega",
+   "inicio": 33.6,
+   "fim": 34.0,
+   "destaque": false
+  },
+  {
+   "texto": "a",
+   "inicio": 34.0,
+   "fim": 34.08,
+   "destaque": false
+  },
+  {
+   "texto": "Havaianas",
+   "inicio": 34.08,
+   "fim": 34.72,
+   "destaque": false
+  },
+  {
+   "texto": "Top",
+   "inicio": 34.72,
+   "fim": 34.96,
+   "destaque": true
+  },
+  {
+   "texto": "tira",
+   "inicio": 35.44,
+   "fim": 35.76,
+   "destaque": false
+  },
+  {
+   "texto": "e",
+   "inicio": 35.84,
+   "fim": 36.0,
+   "destaque": false
+  },
+  {
+   "texto": "sola",
+   "inicio": 36.0,
+   "fim": 36.32,
+   "destaque": false
+  },
+  {
+   "texto": "da",
+   "inicio": 36.32,
+   "fim": 36.48,
+   "destaque": false
+  },
+  {
+   "texto": "mesma",
+   "inicio": 36.48,
+   "fim": 36.88,
+   "destaque": false
+  },
+  {
+   "texto": "cor",
+   "inicio": 36.88,
+   "fim": 37.2,
+   "destaque": true
+  },
+  {
+   "texto": "oito",
+   "inicio": 37.52,
+   "fim": 37.68,
+   "destaque": false
+  },
+  {
+   "texto": "opções",
+   "inicio": 37.68,
+   "fim": 38.24,
+   "destaque": false
+  },
+  {
+   "texto": "e",
+   "inicio": 38.32,
+   "fim": 38.4,
+   "destaque": false
+  },
+  {
+   "texto": "mais",
+   "inicio": 38.4,
+   "fim": 38.88,
+   "destaque": false
+  },
+  {
+   "texto": "cara",
+   "inicio": 38.88,
+   "fim": 39.28,
+   "destaque": false
+  },
+  {
+   "texto": "e",
+   "inicio": 39.6,
+   "fim": 39.68,
+   "destaque": false
+  },
+  {
+   "texto": "vieram",
+   "inicio": 39.68,
+   "fim": 40.0,
+   "destaque": false
+  },
+  {
+   "texto": "campanhas",
+   "inicio": 40.0,
+   "fim": 40.48,
+   "destaque": false
+  },
+  {
+   "texto": "com",
+   "inicio": 40.48,
+   "fim": 40.56,
+   "destaque": false
+  },
+  {
+   "texto": "famosos",
+   "inicio": 40.64,
+   "fim": 41.28,
+   "destaque": true
+  },
+  {
+   "texto": "Depois",
+   "inicio": 41.52,
+   "fim": 42.08,
+   "destaque": false
+  },
+  {
+   "texto": "em",
+   "inicio": 42.08,
+   "fim": 42.24,
+   "destaque": false
+  },
+  {
+   "texto": "98",
+   "inicio": 42.24,
+   "fim": 42.88,
+   "destaque": true
+  },
+  {
+   "texto": "uma",
+   "inicio": 43.12,
+   "fim": 43.28,
+   "destaque": false
+  },
+  {
+   "texto": "bandeirinha",
+   "inicio": 43.28,
+   "fim": 43.84,
+   "destaque": false
+  },
+  {
+   "texto": "na",
+   "inicio": 43.84,
+   "fim": 44.0,
+   "destaque": false
+  },
+  {
+   "texto": "Copa",
+   "inicio": 44.0,
+   "fim": 44.4,
+   "destaque": true
+  },
+  {
+   "texto": "levou",
+   "inicio": 44.4,
+   "fim": 44.8,
+   "destaque": false
+  },
+  {
+   "texto": "a",
+   "inicio": 44.8,
+   "fim": 44.8,
+   "destaque": false
+  },
+  {
+   "texto": "marca",
+   "inicio": 44.8,
+   "fim": 45.12,
+   "destaque": false
+  },
+  {
+   "texto": "para",
+   "inicio": 45.12,
+   "fim": 45.36,
+   "destaque": false
+  },
+  {
+   "texto": "fora",
+   "inicio": 45.36,
+   "fim": 45.84,
+   "destaque": false
+  },
+  {
+   "texto": "Hoje",
+   "inicio": 46.16,
+   "fim": 46.48,
+   "destaque": false
+  },
+  {
+   "texto": "são",
+   "inicio": 46.48,
+   "fim": 46.72,
+   "destaque": false
+  },
+  {
+   "texto": "cerca",
+   "inicio": 46.72,
+   "fim": 47.04,
+   "destaque": false
+  },
+  {
+   "texto": "de",
+   "inicio": 47.04,
+   "fim": 47.12,
+   "destaque": false
+  },
+  {
+   "texto": "200",
+   "inicio": 47.12,
+   "fim": 47.92,
+   "destaque": true
+  },
+  {
+   "texto": "milhões",
+   "inicio": 47.92,
+   "fim": 48.56,
+   "destaque": true
+  },
+  {
+   "texto": "de",
+   "inicio": 48.56,
+   "fim": 48.64,
+   "destaque": false
+  },
+  {
+   "texto": "pares",
+   "inicio": 48.72,
+   "fim": 49.04,
+   "destaque": false
+  },
+  {
+   "texto": "por",
+   "inicio": 49.04,
+   "fim": 49.28,
+   "destaque": false
+  },
+  {
+   "texto": "ano",
+   "inicio": 49.28,
+   "fim": 49.6,
+   "destaque": false
+  },
+  {
+   "texto": "Pra",
+   "inicio": 50.0,
+   "fim": 50.08,
+   "destaque": false
+  },
+  {
+   "texto": "você,",
+   "inicio": 50.08,
+   "fim": 50.64,
+   "destaque": false
+  },
+  {
+   "texto": "Havaianas",
+   "inicio": 50.8,
+   "fim": 51.44,
+   "destaque": false
+  },
+  {
+   "texto": "ainda",
+   "inicio": 51.44,
+   "fim": 51.76,
+   "destaque": false
+  },
+  {
+   "texto": "é",
+   "inicio": 51.76,
+   "fim": 51.84,
+   "destaque": false
+  },
+  {
+   "texto": "chinelo",
+   "inicio": 51.84,
+   "fim": 52.24,
+   "destaque": false
+  },
+  {
+   "texto": "de",
+   "inicio": 52.24,
+   "fim": 52.32,
+   "destaque": false
+  },
+  {
+   "texto": "pobre",
+   "inicio": 52.32,
+   "fim": 52.88,
+   "destaque": true
+  },
+  {
+   "texto": "ou",
+   "inicio": 52.96,
+   "fim": 53.2,
+   "destaque": false
+  },
+  {
+   "texto": "virou",
+   "inicio": 53.2,
+   "fim": 53.44,
+   "destaque": false
+  },
+  {
+   "texto": "luxo?",
+   "inicio": 53.52,
+   "fim": 53.92,
+   "destaque": true
+  }
+ ]
+}

@@ -265,6 +265,26 @@ const Mapa: React.FC<{n?: number}> = ({n = 100}) => {
 	);
 };
 
+
+// Chinelo herói: um chinelo grande que entra com mola e balança; pode transformar (de → para) ou ciclar as cores
+export type ChineloCfg = {cor: string; tira: string; de?: {cor: string; tira: string}; aos?: number; cicla?: boolean};
+export const ChineloHeroi: React.FC<{c: ChineloCfg}> = ({c}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const s = spring({frame, fps, config: {damping: 9}});
+	let cor = c.cor, tira = c.tira, troca = 1;
+	if (c.de) { troca = spring({frame: frame - (c.aos ?? 1) * fps, fps, config: {damping: 12}}); if (troca < 0.5) { cor = c.de.cor; tira = c.de.tira; } }
+	if (c.cicla) { const k = Math.floor(frame / 7) % CORES_CHINELO.length; [cor, tira] = CORES_CHINELO[k]; }
+	const flip = c.de ? Math.abs(Math.cos(troca * Math.PI)) : 1;
+	return (
+		<div style={{position: 'absolute', left: 0, right: 0, top: 1290, display: 'flex', justifyContent: 'center', pointerEvents: 'none'}}>
+			<div style={{transform: `scale(${s}) rotate(${-22 + Math.sin(frame / 10) * 6}deg) scaleX(${0.15 + flip * 0.85})`, filter: 'drop-shadow(10px 18px 14px rgba(0,0,0,0.3))'}}>
+				<ChineloSVG cor={cor} tira={tira} largura={250} />
+			</div>
+		</div>
+	);
+};
+
 const Aviaozinho: React.FC<{indice?: number}> = ({indice = 0}) => {
 	const frame = useCurrentFrame();
 	const {durationInFrames} = useVideoConfig();
