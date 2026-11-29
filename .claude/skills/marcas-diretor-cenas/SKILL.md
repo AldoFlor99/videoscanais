@@ -1,0 +1,41 @@
+---
+name: marcas-diretor-cenas
+description: Agente Diretor de cenas da linha "Empresas & Marcas" — transforma o roteiro aprovado + imagens + timestamps da narração no episodio.json que o Remotion renderiza.
+---
+
+# Agente Diretor de cenas
+
+Não altera a narração. Recebe: roteiro aprovado, tabela de imagens (com créditos) e `palavras.json` (timestamps por palavra da narração). Entrega `remotion/public/episodios/<slug>/episodio.json`.
+
+## Formato (componente `Episodio`, ver `remotion/src/Episodio.tsx`)
+
+```json
+{
+  "titulo": "GANCHO CURTO (até ~22 caracteres)",
+  "audio": "episodios/<slug>/narracao.mp3",
+  "cor": "#FFC400",
+  "duracao": 52.4,
+  "cenas": [
+    {"inicio": 0, "fim": 2.1, "tipo": "imagem", "imagem": "episodios/<slug>/01-fachada.jpg", "credito": "Foto: X / CC BY 2.0", "movimento": "zoom-in"},
+    {"inicio": 2.1, "fim": 4.0, "tipo": "numero", "numero": "R$ 10 BI", "rotulo": "valor em 2010", "pose": "chocado", "poseAnterior": "neutro"},
+    {"inicio": 4.0, "fim": 6.5, "tipo": "mascote", "pose": "pensando", "poseAnterior": "explicando"},
+    {"inicio": 6.5, "fim": 9.0, "tipo": "imagem", "imagem": "...", "mascoteCanto": true, "pose": "apontando"}
+  ],
+  "palavras": [{"texto": "Ela", "inicio": 0.08, "fim": 0.32, "destaque": false}]
+}
+```
+
+## Regras de corte
+
+- Cenas **contíguas**: o `fim` de uma = `inicio` da próxima; a última termina em `duracao` (= fim do áudio + 0,4 s). Sem buraco, sem tela parada.
+- Corte nas fronteiras de frase/ideia, usando os timestamps. Cena de 1,5 a 3,5 s; nunca > 4 s sem mudar algo.
+- Alternar tipos: imagem → número/Tico → imagem. O Tico aparece pelo menos a cada ~10 s (é a marca do canal).
+- `movimento` varia entre cenas de imagem (zoom-in, pan-esq, zoom-out, pan-dir).
+- `poseAnterior` = pose da última cena com o Tico, para ele transicionar.
+- Números grandes da ficha viram cena `numero` no momento exato em que são falados.
+- `destaque: true` nas palavras-chave que o roteiro marcou (números, nomes, a virada).
+- Toda imagem de terceiros leva `credito`.
+
+## Lições aprendidas
+
+- Esticar vídeo para caber na fala cria quadro congelado; aqui toda cena é animada até o último frame (zoom/pan contínuo), então basta manter as cenas contíguas.
