@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 // Efeitos de movimento reaproveitáveis. Cada cena pode ter um ou mais via "efeitos": ["dinheiro", "aviao", ...]
-export type Efeito = 'montanha' | 'dinheiro' | 'moedas' | 'dolares' | 'reais' | 'pilha' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
+export type Efeito = 'misterio' | 'montanha' | 'dinheiro' | 'moedas' | 'dolares' | 'reais' | 'pilha' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
 
 // ---------- Fundos ----------
 export const PALETA = [
@@ -179,6 +179,28 @@ const SpritePop: React.FC<{src: string; x: number; y: number; w: number; atraso?
 	return <Img src={staticFile(`elementos/dinheiro/${src}.png`)} style={{position: 'absolute', left: x, top: y + flutua, width: w, transform: `scale(${s})`, transformOrigin: 'bottom center', filter: 'drop-shadow(0 12px 10px rgba(0,0,0,0.3))'}} />;
 };
 
+
+// Objeto misterioso: avião coberto por um pano, com "?" pulando (representa "ela" no gancho sem revelar)
+const Misterio: React.FC = () => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const s = spring({frame, fps, config: {damping: 11}});
+	const balanco = Math.sin(frame / 10) * 4;
+	const pulo = Math.abs(Math.sin(frame / 7)) * 40;
+	return (
+		<div style={{position: 'absolute', left: 120, top: 1480, transform: `scale(${s})`, transformOrigin: 'bottom center'}}>
+			<svg width={840} height={420} viewBox="0 0 840 420">
+				<ellipse cx={420} cy={400} rx={380} ry={18} fill="rgba(0,0,0,0.18)" />
+				{/* pano cobrindo um avião: corpo, asa e cauda marcam o volume */}
+				<path d={`M60 390 Q90 250 220 230 Q330 210 470 225 L560 120 Q600 100 620 120 L600 235 Q720 245 780 300 Q810 340 790 390 Z`} fill="#8E8E9A" stroke="#111" strokeWidth={7} transform={`skewX(${balanco * 0.3})`} />
+				<path d="M200 240 Q230 320 210 390 M340 222 Q370 310 350 390 M480 228 Q520 320 500 390 M640 245 Q670 320 660 390" stroke="#6E6E7A" strokeWidth={6} fill="none" />
+				<path d="M300 228 L250 160 L330 150 L390 222" fill="#9C9CA8" stroke="#111" strokeWidth={6} />
+			</svg>
+			<div style={{position: 'absolute', left: 375, top: -60 - pulo, fontFamily: 'Inter, sans-serif', fontWeight: 900, fontSize: 170, color: '#FFC400', WebkitTextStroke: '10px #111', paintOrder: 'stroke fill', transform: `rotate(${balanco * 2}deg)`}}>?</div>
+		</div>
+	);
+};
+
 const Aviaozinho: React.FC<{indice?: number}> = ({indice = 0}) => {
 	const frame = useCurrentFrame();
 	const {durationInFrames} = useVideoConfig();
@@ -204,7 +226,7 @@ const Aviaozinho: React.FC<{indice?: number}> = ({indice = 0}) => {
 };
 
 // Gráfico "futurista": painel de vidro translúcido, linha com brilho, área em degradê, ponto pulsando
-const Grafico: React.FC<{subindo: boolean}> = ({subindo}) => {
+const Grafico: React.FC<{subindo: boolean; titulo?: string; inicio?: string; fim?: string}> = ({subindo, titulo, inicio, fim}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const W = 640, H = 300;
@@ -227,11 +249,14 @@ const Grafico: React.FC<{subindo: boolean}> = ({subindo}) => {
 	const pulso = 1 + Math.abs(Math.sin(frame / 6)) * 0.6;
 	return (
 		<div style={{position: 'absolute', left: 90, top: 1330, width: 760, height: 400, borderRadius: 36, padding: 40,
-			background: 'linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.15))', border: '2px solid rgba(255,255,255,0.8)',
-			boxShadow: '0 20px 60px rgba(20,30,60,0.25), inset 0 0 40px rgba(255,255,255,0.4)', backdropFilter: 'blur(14px)',
-			transform: `translateY(${(1 - ent) * 120}px)`, opacity: ent,
-			WebkitMaskImage: 'radial-gradient(ellipse 95% 95% at 50% 50%, #000 70%, transparent 100%)'}}>
-			<svg width={W} height={H + 20} viewBox={`0 -10 ${W} ${H + 20}`} style={{overflow: 'visible'}}>
+			background: 'linear-gradient(135deg, rgba(255,255,255,0.86), rgba(240,246,255,0.7))', border: '3px solid rgba(255,255,255,0.95)',
+			boxShadow: '0 20px 60px rgba(20,30,60,0.25), inset 0 0 40px rgba(255,255,255,0.6)',
+			transform: `translateY(${(1 - ent) * 120}px)`, opacity: ent}}>
+			<div style={{position: 'absolute', left: 40, top: 18, fontFamily: 'Inter, sans-serif', fontWeight: 900, fontSize: 40, color: '#1B2440'}}>{titulo ?? (subindo ? 'SUBINDO' : 'CAINDO')}</div>
+			<div style={{position: 'absolute', right: 36, top: 26, fontFamily: 'Inter, sans-serif', fontWeight: 700, fontSize: 22, color: '#7A8099', letterSpacing: 2}}>ILUSTRATIVO</div>
+			{inicio && <div style={{position: 'absolute', left: 40, bottom: 12, fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: 30, color: '#1B2440'}}>{inicio}</div>}
+			{fim && <div style={{position: 'absolute', right: 40, bottom: 12, fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: 30, color: cor}}>{fim}</div>}
+			<svg width={W} height={H - 40} viewBox={`0 -10 ${W} ${H + 20}`} preserveAspectRatio="none" style={{overflow: 'visible', marginTop: 40}}>
 				<defs>
 					<linearGradient id={`a${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={cor} stopOpacity={0.45} /><stop offset="100%" stopColor={cor} stopOpacity={0} /></linearGradient>
 					<clipPath id={`c${id}`}><rect x={0} y={-20} width={W * prog} height={H + 40} /></clipPath>
@@ -282,13 +307,15 @@ export const Frota: React.FC<{de: number; ate?: number; colunas?: number}> = ({d
 };
 
 // "Montanha" de pilhas de cédulas crescendo (para valores bilionários)
-const Montanha: React.FC<{src?: string}> = ({src = 'elementos/real-200.jpg'}) => (
+const Montanha: React.FC = () => (
 	<>
-		{[[60, 1700, 14], [300, 1700, 22], [540, 1700, 30], [780, 1700, 18], [180, 1560, 12], [420, 1540, 20], [660, 1560, 10]].map(([x, y, c], i) => (
-			<Pilha key={i} src={src} x={x} y={y} camadas={c} atraso={i * 4} largura={240} />
-		))}
+		<SpritePop src="098-real-parede-macos" x={-20} y={1380} w={460} atraso={2} />
+		<SpritePop src="091-real-monte-grande" x={380} y={1470} w={420} atraso={8} />
+		<SpritePop src="086-real-torre-macos" x={790} y={1300} w={230} atraso={13} />
+		<SpritePop src="088-real-piramide-macos" x={160} y={1620} w={380} atraso={18} />
+		<SpritePop src="097-real-maco-vazando" x={560} y={1700} w={300} atraso={24} />
 	</>
-);
+)
 
 const Carimbo: React.FC<{texto?: string}> = ({texto = 'FALIU'}) => {
 	const frame = useCurrentFrame();
@@ -342,7 +369,7 @@ const Alerta: React.FC = () => {
 	return <AbsoluteFill style={{boxShadow: `inset 0 0 220px 60px rgba(229,57,53,${op})`, pointerEvents: 'none'}} />;
 };
 
-export const Efeitos: React.FC<{lista?: Efeito[]; textoCarimbo?: string}> = ({lista, textoCarimbo}) => {
+export const Efeitos: React.FC<{lista?: Efeito[]; textoCarimbo?: string; grafico?: {titulo?: string; inicio?: string; fim?: string}}> = ({lista, textoCarimbo, grafico}) => {
 	if (!lista?.length) return null;
 	return (
 		<>
@@ -352,12 +379,13 @@ export const Efeitos: React.FC<{lista?: Efeito[]; textoCarimbo?: string}> = ({li
 					case 'moedas': return <Dinheiro key={i} tipo="moeda" />;
 					case 'dolares': return <React.Fragment key={i}><SpritesCaindo /><SpritePop src="14-monte-macos" x={40} y={1420} w={430} atraso={6} /><SpritePop src="19-bloco-macos" x={520} y={1360} w={300} atraso={14} /><SpritePop src="17-rolos-notas-3" x={300} y={1560} w={260} atraso={22} /></React.Fragment>;
 					case 'reais': return <CedulasCaindo key={i} src="elementos/real-200.jpg" />;
+					case 'misterio': return <Misterio key={i} />;
 					case 'pilha': return <FotoDinheiro key={i} />;
-					case 'montanha': return <React.Fragment key={i}><CedulasCaindo src="elementos/real-200.jpg" n={12} /><Montanha /></React.Fragment>;
+					case 'montanha': return <React.Fragment key={i}><CedulasCaindo src="elementos/real-200.jpg" n={10} /><Montanha /></React.Fragment>;
 					case 'aviao': return <Aviaozinho key={i} />;
 					case 'avioes': return <React.Fragment key={i}><Aviaozinho indice={0} /><Aviaozinho indice={2} /></React.Fragment>;
-					case 'queda': return <Grafico key={i} subindo={false} />;
-					case 'subida': return <Grafico key={i} subindo />;
+					case 'queda': return <Grafico key={i} subindo={false} {...grafico} />;
+					case 'subida': return <Grafico key={i} subindo {...grafico} />;
 					case 'carimbo': return <Carimbo key={i} texto={textoCarimbo} />;
 					case 'confete': return <Confete key={i} />;
 					case 'calendario': return <Calendario key={i} />;

@@ -8,18 +8,10 @@
    "inicio": 0,
    "fim": 2.4,
    "tipo": "mascote",
-   "pose": "explicando",
-   "etiquetas": [
-    {
-     "texto": "VENCEU",
-     "em": 0.4,
-     "x": 70,
-     "y": 20
-    }
-   ],
+   "pose": "apontando",
    "poseAnterior": "neutro",
    "efeitos": [
-    "reais"
+    "misterio"
    ]
   },
   {
@@ -49,6 +41,7 @@
    ],
    "poseAnterior": "chocado",
    "efeitos": [
+    "misterio",
     "alerta"
    ],
    "acao": "cai"
@@ -190,7 +183,12 @@
    "poseAnterior": "explicando",
    "efeitos": [
     "queda"
-   ]
+   ],
+   "grafico": {
+    "titulo": "PREJUÍZO",
+    "inicio": "1986",
+    "fim": "ANOS 90"
+   }
   },
   {
    "inicio": 29.8,
@@ -223,7 +221,12 @@
    "poseAnterior": "pensando",
    "efeitos": [
     "dolares"
-   ]
+   ],
+   "grafico": {
+    "titulo": "DÓLAR",
+    "inicio": "1998",
+    "fim": "1999"
+   }
   },
   {
    "inicio": 35.3,
@@ -236,7 +239,12 @@
    "efeitos": [
     "alerta",
     "queda"
-   ]
+   ],
+   "grafico": {
+    "titulo": "SAÚDE FINANCEIRA",
+    "inicio": "1999",
+    "fim": "2005"
+   }
   },
   {
    "inicio": 38.2,

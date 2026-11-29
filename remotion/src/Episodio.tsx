@@ -28,6 +28,7 @@ export type Cena = {
 	etiquetas?: Etiqueta[];
 	efeitos?: Efeito[]; // dinheiro, moedas, aviao, avioes, queda, subida, carimbo, confete, calendario, alerta
 	textoCarimbo?: string;
+	grafico?: {titulo?: string; inicio?: string; fim?: string};
 	fundo?: Fundo; // {cor: 0-5, padrao: bolinhas|raios|grade|listras}; padrão automático por cena
 	frota?: {de: number; ate?: number; colunas?: number}; // aviõezinhos mostrando quantidade
 	acao?: 'voa-aviao' | 'pula' | 'cai' | 'no-dinheiro'; // o Tico participa da cena
@@ -157,7 +158,7 @@ const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, co
 	const fundo: Fundo = cena.fundo ?? {cor: indice % 5, padrao: PADROES[indice % 4]};
 	const fundoEl = <FundoAnimado fundo={fundo} />;
 	const escuro = PALETA[fundo.cor % PALETA.length].fundo === '#1E2A44';
-	const fx = <Efeitos lista={cena.efeitos} textoCarimbo={cena.textoCarimbo} />;
+	const fx = <Efeitos lista={cena.efeitos} textoCarimbo={cena.textoCarimbo} grafico={cena.grafico} />;
 	const punch = interpolate(frame, [0, 6], [1.06, 1], {extrapolateRight: 'clamp'});
 	const flash = interpolate(frame, [0, 4], [0.3, 0], {extrapolateRight: 'clamp'});
 	const flashEl = <AbsoluteFill style={{backgroundColor: '#fff', opacity: flash}} />;
