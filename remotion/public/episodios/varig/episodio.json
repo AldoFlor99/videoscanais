@@ -49,15 +49,11 @@
   {
    "inicio": 8.1,
    "fim": 11.4,
-   "tipo": "imagem",
-   "imagem": "episodios/varig/02-boeing-747-varig-1988.jpg",
-   "credito": "Foto: Aero Icarus / CC BY-SA 2.0",
-   "movimento": "zoom-in",
+   "tipo": "video",
    "pose": "apontando",
    "poseAnterior": "pensando",
-   "efeitos": [
-    "aviao"
-   ]
+   "video": "episodios/varig/aviao-3d.mp4",
+   "videoInicio": 0
   },
   {
    "inicio": 11.4,

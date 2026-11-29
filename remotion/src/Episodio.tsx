@@ -1,5 +1,5 @@
 import React, {createContext, useContext} from 'react';
-import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Mascote, Pose} from './Mascote';
 import {AviaoSVG, Camera, Efeito, Efeitos, Frota, Fundo, FundoAnimado, PALETA, Pilha} from './Efeitos';
 
@@ -14,7 +14,9 @@ export type Cena = {
 	// quadro: foto num quadro/polaroid e o Tico ao lado apontando com a varinha
 	// numero: número gigante + Tico reagindo
 	// mascote: só o Tico, grande, falando
-	tipo: 'imagem' | 'quadro' | 'numero' | 'mascote';
+	tipo: 'imagem' | 'quadro' | 'numero' | 'mascote' | 'video';
+	video?: string; // tipo 'video': clipe pronto (ex.: render 3D), sem som
+	videoInicio?: number; // segundos do clipe onde começar
 	imagem?: string;
 	credito?: string;
 	movimento?: 'zoom-in' | 'zoom-out' | 'pan-esq' | 'pan-dir';
@@ -163,6 +165,19 @@ const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, co
 	const flash = interpolate(frame, [0, 4], [0.3, 0], {extrapolateRight: 'clamp'});
 	const flashEl = <AbsoluteFill style={{backgroundColor: '#fff', opacity: flash}} />;
 
+	if (cena.tipo === 'video') {
+		return (
+			<AbsoluteFill style={{backgroundColor: '#000'}}>
+				<OffthreadVideo src={staticFile(cena.video!)} muted startFrom={Math.round((cena.videoInicio ?? 0) * fps)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+				{cena.mascoteCanto !== false && (
+					<div style={{position: 'absolute', left: 20, bottom: 40}}>
+						<Tico cena={cena} tamanho={300} padrao="apontando" />
+					</div>
+				)}
+				<Etiquetas lista={cena.etiquetas} cor={cor} />
+			</AbsoluteFill>
+		);
+	}
 	if (cena.tipo === 'imagem') {
 		return (
 			<AbsoluteFill style={{backgroundColor: '#000', transform: `scale(${punch})`}}>
