@@ -107,12 +107,16 @@ const Etiquetas: React.FC<{lista?: Etiqueta[]; cor: string; evitarCentro?: boole
 				const s = spring({frame: f, fps, config: {damping: 8, mass: 0.5}});
 				const rot = ((i % 2) * 2 - 1) * 4;
 				// nas cenas com o Tico grande no centro, selos vão para os cantos (nunca em cima da cabeça)
-				const ex = evitarCentro ? (i % 2 === 0 ? 21 : 79) : e.x ?? 50;
-				const ey = evitarCentro ? 22 + Math.floor(i / 2) * 7 : e.y ?? 20;
+				// cenas com o Tico grande: selos no topo, encostados nas laterais (nunca cortados, nunca na cabeça)
+				const lado = i % 2 === 0 ? 'esq' : 'dir';
+				const topoPx = 110 + Math.floor(i / 2) * 120;
 				return (
 					<div key={i} style={{
-						position: 'absolute', left: `${ex}%`, top: `${ey}%`,
-						transform: `translate(-50%,-50%) scale(${s}) rotate(${rot}deg)`,
+						position: 'absolute',
+						...(evitarCentro
+							? {[lado === 'esq' ? 'left' : 'right']: 40, top: topoPx, transform: `scale(${s}) rotate(${rot}deg)`, transformOrigin: lado === 'esq' ? 'left center' : 'right center'}
+							: {left: `${e.x ?? 50}%`, top: `${e.y ?? 20}%`, transform: `translate(-50%,-50%) scale(${s}) rotate(${rot}deg)`}),
+						maxWidth: 1000,
 						background: e.cor ?? cor, color: '#111', fontFamily: FONTE, fontWeight: 900, fontSize: 64,
 						padding: '12px 28px', borderRadius: 16, border: '6px solid #111', boxShadow: '8px 8px 0 #111',
 						textTransform: 'uppercase', whiteSpace: 'nowrap',
@@ -248,15 +252,16 @@ const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, co
 				// avião chega pela esquerda, o Tico pula nele e os dois saem voando pela direita
 				const chega = Math.min(1, frame / (fps * 0.9));
 				const salto = interpolate(frame, [fps * 0.9, fps * 1.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+				// depois do embarque, o avião sobe um pouco e fica planando na tela até o fim (sem tela vazia)
 				const sai = interpolate(frame, [fps * 1.3, dur], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-				const ax = interpolate(chega, [0, 1], [-700, 240]) + sai * 1100;
-				const ay = 900 - sai * 500 + Math.sin(frame / 6) * 15;
+				const ax = interpolate(chega, [0, 1], [-700, 240]) + Math.sin(sai * Math.PI * 1.2) * 120;
+				const ay = 900 - sai * 280 + Math.sin(frame / 6) * 15;
 				const tx = salto < 1 ? 290 + salto * 150 : ax + 200;
 				const ty = salto < 1 ? 260 + salto * 435 - Math.sin(salto * Math.PI) * 300 : ay - 205;
 				return (
 					<>
-						<div style={{position: 'absolute', left: ax, top: ay, transform: `rotate(${-sai * 18}deg)`}}><AviaoSVG largura={600} /></div>
-						<div style={{position: 'absolute', left: tx, top: ty, transform: `rotate(${-sai * 18}deg)`}}>
+						<div style={{position: 'absolute', left: ax, top: ay, transform: `rotate(${-sai * 8}deg)`}}><AviaoSVG largura={600} /></div>
+						<div style={{position: 'absolute', left: tx, top: ty, transform: `rotate(${-sai * 8}deg)`}}>
 							<Tico cena={{...cena, pose: salto > 0 ? 'comemorando' : cena.pose}} tamanho={salto >= 1 ? 260 : 500 - salto * 240} padrao="comemorando" />
 						</div>
 					</>

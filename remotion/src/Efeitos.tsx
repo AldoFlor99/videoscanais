@@ -151,6 +151,34 @@ export const AviaoSVG: React.FC<{largura?: number}> = ({largura = 260}) => (
 	</svg>
 );
 
+
+// Sprites de dinheiro com fundo transparente (public/elementos/dinheiro/*.png)
+const NOTAS_SOLTAS = ['01-nota-reta', '02-nota-inclinada', '03-nota-ondulada', '04-nota-dobrada', '16-notas-voando-2'];
+const SpritesCaindo: React.FC<{n?: number}> = ({n = 16}) => {
+	const frame = useCurrentFrame();
+	return (
+		<AbsoluteFill style={{pointerEvents: 'none'}}>
+			{Array.from({length: n}).map((_, i) => {
+				const src = `elementos/dinheiro/${NOTAS_SOLTAS[i % NOTAS_SOLTAS.length]}.png`;
+				const x = random(`sx${i}`) * 960 - 80;
+				const f = frame - random(`sd${i}`) * 30;
+				if (f < 0) return null;
+				const y = -260 + f * (7 + random(`sv${i}`) * 8);
+				const rot = Math.sin(f / 12 + i) * 30;
+				const w = 200 + random(`sw${i}`) * 90;
+				return <Img key={i} src={staticFile(src)} style={{position: 'absolute', left: x + Math.sin(f / 9 + i) * 60, top: y, width: w, transform: `rotate(${rot}deg) scaleX(${0.6 + Math.abs(Math.cos(f / 8 + i)) * 0.4})`, filter: 'drop-shadow(4px 8px 6px rgba(0,0,0,0.3))'}} />;
+			})}
+		</AbsoluteFill>
+	);
+};
+const SpritePop: React.FC<{src: string; x: number; y: number; w: number; atraso?: number}> = ({src, x, y, w, atraso = 0}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const s = spring({frame: frame - atraso, fps, config: {damping: 9}});
+	const flutua = Math.sin(frame / 14) * 6;
+	return <Img src={staticFile(`elementos/dinheiro/${src}.png`)} style={{position: 'absolute', left: x, top: y + flutua, width: w, transform: `scale(${s})`, transformOrigin: 'bottom center', filter: 'drop-shadow(0 12px 10px rgba(0,0,0,0.3))'}} />;
+};
+
 const Aviaozinho: React.FC<{indice?: number}> = ({indice = 0}) => {
 	const frame = useCurrentFrame();
 	const {durationInFrames} = useVideoConfig();
@@ -322,7 +350,7 @@ export const Efeitos: React.FC<{lista?: Efeito[]; textoCarimbo?: string}> = ({li
 				switch (e) {
 					case 'dinheiro': return <React.Fragment key={i}><CedulasCaindo src="elementos/real-200.jpg" /><FotoDinheiro /></React.Fragment>;
 					case 'moedas': return <Dinheiro key={i} tipo="moeda" />;
-					case 'dolares': return <React.Fragment key={i}><CedulasCaindo src="elementos/dolar-1.jpg" /><Pilha /></React.Fragment>;
+					case 'dolares': return <React.Fragment key={i}><SpritesCaindo /><SpritePop src="14-monte-macos" x={40} y={1420} w={430} atraso={6} /><SpritePop src="19-bloco-macos" x={520} y={1360} w={300} atraso={14} /><SpritePop src="17-rolos-notas-3" x={300} y={1560} w={260} atraso={22} /></React.Fragment>;
 					case 'reais': return <CedulasCaindo key={i} src="elementos/real-200.jpg" />;
 					case 'pilha': return <FotoDinheiro key={i} />;
 					case 'montanha': return <React.Fragment key={i}><CedulasCaindo src="elementos/real-200.jpg" n={12} /><Montanha /></React.Fragment>;
