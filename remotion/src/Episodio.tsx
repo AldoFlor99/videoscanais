@@ -300,7 +300,10 @@ const CenaView: React.FC<{cena: Cena; cor: string; indice: number}> = ({cena, co
 // dita; palavra-chave ganha marca-texto que se desenha por trás. Blocos de até 3 palavras (nunca mais de 2 linhas).
 // @ts-ignore
 import {spring as mola} from './molas.js';
-const Legendas: React.FC<{palavras: Palavra[]; cor: string; estilo?: 'cinetico' | 'classico'}> = ({palavras, cor, estilo = 'cinetico'}) => {
+// Legendas "pop" (estilo Shorts virais): bloco de até 3 palavras entra subindo com mola e giro, sai encolhendo;
+// a palavra falada ganha uma caixa colorida que surge atrás dela (karaokê), fica maior e inclinada; palavras-chave
+// ficam maiores e na cor do episódio; números tremem no impacto. Nunca mais de 2 linhas.
+const Legendas: React.FC<{palavras: Palavra[]; cor: string}> = ({palavras, cor}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
@@ -311,20 +314,30 @@ const Legendas: React.FC<{palavras: Palavra[]; cor: string; estilo?: 'cinetico' 
 		if (!atual || atual.length >= 3 || (ant && p.inicio - ant.fim > 0.22)) blocos.push([]);
 		blocos[blocos.length - 1].push(p);
 	});
-	const bloco = blocos.find((b) => t >= b[0].inicio - 0.05 && t < b[b.length - 1].fim + 0.15);
-	if (!bloco) return null;
+	const idx = blocos.findIndex((b) => t >= b[0].inicio - 0.08 && t < b[b.length - 1].fim + 0.12);
+	if (idx < 0) return null;
+	const bloco = blocos[idx];
+	const t0 = bloco[0].inicio - 0.08, t1 = bloco[bloco.length - 1].fim + 0.12;
+	const entra = mola(t - t0, 260, 16);
+	const sai = Math.min(1, Math.max(0, (t - (t1 - 0.08)) / 0.08));
+	const giro = (idx % 2 ? 1 : -1) * 4 * (1 - entra);
 	return (
-		<div style={{position: 'absolute', top: 1080, width: '100%', textAlign: 'center', padding: '0 50px'}}>
+		<div style={{position: 'absolute', top: 1060, width: '100%', textAlign: 'center', padding: '0 40px',
+			transform: `translateY(${(1 - entra) * 70}px) scale(${(0.6 + entra * 0.4) * (1 - sai * 0.35)}) rotate(${giro}deg)`, opacity: 1 - sai}}>
 			{bloco.map((p, i) => {
-				const s = estilo === 'cinetico' ? mola(t - p.inicio + 0.06, 220, 12) : 1;
-				const marca = p.destaque ? mola(t - p.inicio - 0.05, 320, 30) : 0;
-				const op = Math.min(1, Math.max(0, (t - p.inicio + 0.06) / 0.05));
+				const ativa = t >= p.inicio - 0.03 && t < p.fim + 0.06;
+				const caixa = ativa ? mola(t - p.inicio + 0.03, 420, 22) : 0;
+				const numero = /\d/.test(p.texto);
+				const tremor = numero && ativa ? Math.sin((t - p.inicio) * 70) * Math.max(0, 1 - (t - p.inicio) * 4) * 6 : 0;
+				const tam = p.destaque ? 112 : 94;
+				const inclina = ativa ? (i % 2 ? 3 : -3) : 0;
 				return (
-					<span key={i} style={{display: 'inline-block', position: 'relative', margin: '0 18px', opacity: estilo === 'cinetico' ? op : 1,
-						transform: `translateY(${(1 - s) * -90}px) rotate(${(1 - s) * -7}deg)`}}>
-						{p.destaque && <span style={{position: 'absolute', left: -14, right: -14, top: '16%', bottom: '6%', background: cor, transform: `scaleX(${marca}) skewX(-8deg)`, transformOrigin: 'left center', borderRadius: 12, border: '5px solid #000'}} />}
-						<span style={{position: 'relative', fontFamily: FONTE, fontWeight: 900, fontSize: 92, textTransform: 'uppercase',
-							color: p.destaque ? '#111' : '#fff', WebkitTextStroke: p.destaque ? '0px' : '10px #000', paintOrder: 'stroke fill'}}>{p.texto}</span>
+					<span key={i} style={{display: 'inline-block', position: 'relative', margin: '6px 24px', transform: `translateX(${tremor}px) scale(${ativa ? 1.12 : 1}) rotate(${inclina}deg)`}}>
+						<span style={{position: 'absolute', left: -13, right: -13, top: '4%', bottom: '0%', background: p.destaque ? cor : '#FFFFFF', borderRadius: 16, border: '6px solid #000',
+							boxShadow: '0 8px 0 #000', transform: `scale(${caixa})`, opacity: caixa > 0.02 ? 1 : 0}} />
+						<span style={{position: 'relative', fontFamily: FONTE, fontWeight: 900, fontSize: tam, textTransform: 'uppercase', lineHeight: 1.05,
+							color: ativa ? '#111' : p.destaque ? cor : '#fff', WebkitTextStroke: ativa ? '0px' : '11px #000', paintOrder: 'stroke fill',
+							textShadow: ativa ? 'none' : '0 8px 0 rgba(0,0,0,0.85)'}}>{p.texto}</span>
 					</span>
 				);
 			})}
