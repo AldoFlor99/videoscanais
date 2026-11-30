@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 // Efeitos de movimento reaproveitáveis. Cada cena pode ter um ou mais via "efeitos": ["dinheiro", "aviao", ...]
-export type Efeito = 'vhs' | 'play' | 'chinelos' | 'parede-chinelos' | 'mapa' | 'misterio' | 'montanha' | 'dinheiro' | 'moedas' | 'dolares' | 'reais' | 'pilha' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
+export type Efeito = 'filme' | 'vhs' | 'play' | 'chinelos' | 'parede-chinelos' | 'mapa' | 'misterio' | 'montanha' | 'dinheiro' | 'moedas' | 'dolares' | 'reais' | 'pilha' | 'aviao' | 'queda' | 'subida' | 'carimbo' | 'confete' | 'calendario' | 'raios' | 'alerta' | 'avioes';
 
 // ---------- Fundos ----------
 export const PALETA = [
@@ -327,6 +327,27 @@ const Play: React.FC = () => {
 	);
 };
 
+
+// Rolo de filme fotográfico correndo pela tela (dois trilhos em sentidos opostos)
+const Filme: React.FC = () => {
+	const frame = useCurrentFrame();
+	const quadro = (k: number, cor: string) => (
+		<div key={k} style={{width: 220, height: 160, flex: '0 0 auto', background: cor, border: '6px solid #111', borderRadius: 6, margin: '0 10px'}} />
+	);
+	const tira = (y: number, dir: number, rot: number) => {
+		const off = ((frame * 9 * dir) % 480 + 480) % 480 - 480;
+		const cores = ['#FFC400', '#E53935', '#F2D7A6', '#9FD3FF', '#C8E6C9'];
+		return (
+			<div style={{position: 'absolute', left: -200, top: y, width: 1600, height: 260, background: '#17171C', transform: `rotate(${rot}deg)`, boxShadow: '0 12px 24px rgba(0,0,0,0.3)'}}>
+				<div style={{position: 'absolute', top: 10, left: off, display: 'flex', gap: 24}}>{Array.from({length: 40}).map((_, i) => <div key={i} style={{width: 24, height: 18, background: '#F4EFE6', borderRadius: 3}} />)}</div>
+				<div style={{position: 'absolute', bottom: 10, left: off, display: 'flex', gap: 24}}>{Array.from({length: 40}).map((_, i) => <div key={i} style={{width: 24, height: 18, background: '#F4EFE6', borderRadius: 3}} />)}</div>
+				<div style={{position: 'absolute', top: 44, left: off, display: 'flex'}}>{Array.from({length: 12}).map((_, i) => quadro(i, cores[i % cores.length]))}</div>
+			</div>
+		);
+	};
+	return <AbsoluteFill style={{pointerEvents: 'none'}}>{tira(1330, 1, -6)}{tira(1640, -1, 5)}</AbsoluteFill>;
+};
+
 const Aviaozinho: React.FC<{indice?: number}> = ({indice = 0}) => {
 	const frame = useCurrentFrame();
 	const {durationInFrames} = useVideoConfig();
@@ -505,6 +526,7 @@ export const Efeitos: React.FC<{lista?: Efeito[]; textoCarimbo?: string; grafico
 					case 'moedas': return <Dinheiro key={i} tipo="moeda" />;
 					case 'dolares': return <React.Fragment key={i}><SpritesCaindo /><SpritePop src="14-monte-macos" x={40} y={1420} w={430} atraso={6} /><SpritePop src="19-bloco-macos" x={520} y={1360} w={300} atraso={14} /><SpritePop src="17-rolos-notas-3" x={300} y={1560} w={260} atraso={22} /></React.Fragment>;
 					case 'reais': return <CedulasCaindo key={i} src="elementos/real-200.jpg" />;
+					case 'filme': return <Filme key={i} />;
 					case 'vhs': return <VhsCaindo key={i} />;
 					case 'play': return <Play key={i} />;
 					case 'chinelos': return <ChinelosCaindo key={i} />;

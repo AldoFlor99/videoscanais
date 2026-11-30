@@ -1,0 +1,978 @@
+{
+ "titulo": "INVENTOU E QUEBROU",
+ "audio": "episodios/kodak/narracao.mp3",
+ "cor": "#FFC400",
+ "duracao": 55.0,
+ "cenas": [
+  {
+   "inicio": 0,
+   "fim": 2.5,
+   "tipo": "quadro",
+   "imagem": "episodios/kodak/01-prototipo-sasson.jpg",
+   "credito": "Ilustração: Bertrand Labévue / CC BY-SA 4.0",
+   "legendaQuadro": "a 1ª câmera digital (ilustração)",
+   "pose": "professor"
+  },
+  {
+   "inicio": 2.5,
+   "fim": 4.45,
+   "tipo": "mascote",
+   "acao": "cai",
+   "pose": "chocado",
+   "efeitos": [
+    "carimbo"
+   ],
+   "textoCarimbo": "QUEBROU"
+  },
+  {
+   "inicio": 4.45,
+   "fim": 6.6,
+   "tipo": "mascote",
+   "pose": "pensando",
+   "etiquetas": [
+    {
+     "texto": "ESCONDEU?",
+     "em": 0.9
+    }
+   ]
+  },
+  {
+   "inicio": 6.6,
+   "fim": 8.8,
+   "tipo": "numero",
+   "numero": "1975",
+   "rotulo": "o protótipo",
+   "contagem": {
+    "de": 1900,
+    "ate": 1975
+   },
+   "efeitos": [
+    "calendario"
+   ],
+   "pose": "explicando"
+  },
+  {
+   "inicio": 8.8,
+   "fim": 12.3,
+   "tipo": "quadro",
+   "imagem": "episodios/kodak/01-prototipo-sasson.jpg",
+   "credito": "Ilustração: Bertrand Labévue / CC BY-SA 4.0",
+   "legendaQuadro": "protótipo de Sasson, 1975",
+   "movimento": "zoom-out",
+   "pose": "professor"
+  },
+  {
+   "inicio": 12.3,
+   "fim": 14.7,
+   "tipo": "numero",
+   "numero": "3,6 KG",
+   "rotulo": "de câmera",
+   "efeitos": [],
+   "pose": "chocado"
+  },
+  {
+   "inicio": 14.7,
+   "fim": 16.9,
+   "tipo": "numero",
+   "numero": "23 s",
+   "rotulo": "por foto",
+   "contagem": {
+    "de": 0,
+    "ate": 23,
+    "sufixo": " s"
+   },
+   "efeitos": [
+    "calendario"
+   ],
+   "pose": "chocado"
+  },
+  {
+   "inicio": 16.9,
+   "fim": 22.3,
+   "tipo": "mascote",
+   "pose": "explicando",
+   "etiquetas": [
+    {
+     "texto": "SEGUNDO SASSON",
+     "em": 0.3
+    },
+    {
+     "texto": "“NÃO CONTE!”",
+     "em": 4.2
+    }
+   ]
+  },
+  {
+   "inicio": 22.3,
+   "fim": 28.8,
+   "tipo": "numero",
+   "numero": "9 EM 10",
+   "rotulo": "filmes vendidos nos EUA (1976)",
+   "efeitos": [
+    "filme"
+   ],
+   "pose": "comemorando"
+  },
+  {
+   "inicio": 28.8,
+   "fim": 34.1,
+   "tipo": "numero",
+   "numero": "145 MIL",
+   "rotulo": "funcionários (1988)",
+   "contagem": {
+    "de": 0,
+    "ate": 145,
+    "sufixo": " MIL"
+   },
+   "efeitos": [
+    "subida"
+   ],
+   "grafico": {
+    "titulo": "FUNCIONÁRIOS",
+    "inicio": "1976",
+    "fim": "1988"
+   },
+   "pose": "chocado"
+  },
+  {
+   "inicio": 34.1,
+   "fim": 37.0,
+   "tipo": "quadro",
+   "imagem": "episodios/kodak/07-easyshare.jpg",
+   "credito": "Foto: WildBoar / domínio público",
+   "legendaQuadro": "câmera digital Kodak",
+   "pose": "professor"
+  },
+  {
+   "inicio": 37.0,
+   "fim": 41.85,
+   "tipo": "imagem",
+   "imagem": "episodios/kodak/02-filme-kodak.jpg",
+   "credito": "Foto: El Grafo / CC BY-SA 4.0",
+   "movimento": "zoom-in",
+   "pose": "apontando",
+   "etiquetas": [
+    {
+     "texto": "O LUCRO ERA O FILME",
+     "em": 1.2,
+     "x": 50,
+     "y": 15
+    }
+   ]
+  },
+  {
+   "inicio": 41.85,
+   "fim": 45.4,
+   "tipo": "numero",
+   "numero": "2012",
+   "rotulo": "recuperação judicial",
+   "efeitos": [
+    "queda",
+    "alerta"
+   ],
+   "grafico": {
+    "titulo": "KODAK",
+    "inicio": "1988",
+    "fim": "2012"
+   },
+   "pose": "cabisbaixo"
+  },
+  {
+   "inicio": 45.4,
+   "fim": 51.2,
+   "tipo": "quadro",
+   "imagem": "episodios/kodak/08-smartphone-foto.jpg",
+   "credito": "Foto: TANNMY NAISZE Wanguo / CC0",
+   "efeitos": [
+    "dolares"
+   ],
+   "pose": "chocado",
+   "etiquetas": [
+    {
+     "texto": "INSTAGRAM: 13 PESSOAS",
+     "em": 1.4,
+     "x": 50,
+     "y": 15
+    },
+    {
+     "texto": "US$ 1 BI",
+     "em": 4.0,
+     "x": 50,
+     "y": 24
+    }
+   ],
+   "legendaQuadro": "a era do celular"
+  },
+  {
+   "inicio": 51.2,
+   "fim": 55.0,
+   "tipo": "mascote",
+   "pose": "apontando",
+   "efeitos": [
+    "filme"
+   ],
+   "etiquetas": [
+    {
+     "texto": "O FILME?",
+     "em": 1.0
+    },
+    {
+     "texto": "O LUCRO?",
+     "em": 2.4
+    }
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "texto": "A",
+   "inicio": 0,
+   "fim": 0.08,
+   "destaque": false
+  },
+  {
+   "texto": "Kodak",
+   "inicio": 0.08,
+   "fim": 0.56,
+   "destaque": true
+  },
+  {
+   "texto": "inventou",
+   "inicio": 0.64,
+   "fim": 1.12,
+   "destaque": false
+  },
+  {
+   "texto": "a",
+   "inicio": 1.12,
+   "fim": 1.12,
+   "destaque": false
+  },
+  {
+   "texto": "câmera",
+   "inicio": 1.12,
+   "fim": 1.52,
+   "destaque": false
+  },
+  {
+   "texto": "digital",
+   "inicio": 1.52,
+   "fim": 2.24,
+   "destaque": true
+  },
+  {
+   "texto": "e",
+   "inicio": 2.64,
+   "fim": 2.72,
+   "destaque": false
+  },
+  {
+   "texto": "quebrou",
+   "inicio": 2.72,
+   "fim": 3.36,
+   "destaque": true
+  },
+  {
+   "texto": "por",
+   "inicio": 3.36,
+   "fim": 3.6,
+   "destaque": false
+  },
+  {
+   "texto": "causa",
+   "inicio": 3.6,
+   "fim": 3.84,
+   "destaque": false
+  },
+  {
+   "texto": "dela",
+   "inicio": 3.84,
+   "fim": 4.24,
+   "destaque": false
+  },
+  {
+   "texto": "E",
+   "inicio": 4.64,
+   "fim": 4.72,
+   "destaque": false
+  },
+  {
+   "texto": "não",
+   "inicio": 4.72,
+   "fim": 4.88,
+   "destaque": false
+  },
+  {
+   "texto": "foi",
+   "inicio": 4.88,
+   "fim": 5.2,
+   "destaque": false
+  },
+  {
+   "texto": "por",
+   "inicio": 5.2,
+   "fim": 5.36,
+   "destaque": false
+  },
+  {
+   "texto": "esconder",
+   "inicio": 5.36,
+   "fim": 5.76,
+   "destaque": true
+  },
+  {
+   "texto": "a",
+   "inicio": 5.76,
+   "fim": 5.84,
+   "destaque": false
+  },
+  {
+   "texto": "invenção",
+   "inicio": 5.84,
+   "fim": 6.32,
+   "destaque": false
+  },
+  {
+   "texto": "Em",
+   "inicio": 6.8,
+   "fim": 6.96,
+   "destaque": false
+  },
+  {
+   "texto": "1975",
+   "inicio": 6.96,
+   "fim": 8.72,
+   "destaque": true
+  },
+  {
+   "texto": "um",
+   "inicio": 8.72,
+   "fim": 8.88,
+   "destaque": false
+  },
+  {
+   "texto": "engenheiro",
+   "inicio": 8.88,
+   "fim": 9.36,
+   "destaque": false
+  },
+  {
+   "texto": "da",
+   "inicio": 9.36,
+   "fim": 9.44,
+   "destaque": false
+  },
+  {
+   "texto": "Kodak",
+   "inicio": 9.44,
+   "fim": 10,
+   "destaque": true
+  },
+  {
+   "texto": "Steve",
+   "inicio": 10,
+   "fim": 10.4,
+   "destaque": false
+  },
+  {
+   "texto": "Sasson",
+   "inicio": 10.4,
+   "fim": 10.88,
+   "destaque": false
+  },
+  {
+   "texto": "criou",
+   "inicio": 11.04,
+   "fim": 11.36,
+   "destaque": false
+  },
+  {
+   "texto": "o",
+   "inicio": 11.36,
+   "fim": 11.36,
+   "destaque": false
+  },
+  {
+   "texto": "protótipo",
+   "inicio": 11.36,
+   "fim": 12,
+   "destaque": true
+  },
+  {
+   "texto": "Pesava",
+   "inicio": 12.4,
+   "fim": 12.72,
+   "destaque": false
+  },
+  {
+   "texto": "3,6",
+   "inicio": 12.88,
+   "fim": 13.52,
+   "destaque": true
+  },
+  {
+   "texto": "quilos",
+   "inicio": 13.92,
+   "fim": 14.4,
+   "destaque": false
+  },
+  {
+   "texto": "e",
+   "inicio": 14.4,
+   "fim": 14.48,
+   "destaque": false
+  },
+  {
+   "texto": "levava",
+   "inicio": 14.48,
+   "fim": 14.88,
+   "destaque": false
+  },
+  {
+   "texto": "23",
+   "inicio": 14.88,
+   "fim": 15.6,
+   "destaque": true
+  },
+  {
+   "texto": "segundos",
+   "inicio": 15.6,
+   "fim": 16.08,
+   "destaque": false
+  },
+  {
+   "texto": "por",
+   "inicio": 16.08,
+   "fim": 16.24,
+   "destaque": false
+  },
+  {
+   "texto": "foto",
+   "inicio": 16.24,
+   "fim": 16.64,
+   "destaque": false
+  },
+  {
+   "texto": "Segundo",
+   "inicio": 17.12,
+   "fim": 17.52,
+   "destaque": false
+  },
+  {
+   "texto": "Sasson",
+   "inicio": 17.52,
+   "fim": 18,
+   "destaque": false
+  },
+  {
+   "texto": "a",
+   "inicio": 18.08,
+   "fim": 18.16,
+   "destaque": false
+  },
+  {
+   "texto": "reação",
+   "inicio": 18.16,
+   "fim": 18.64,
+   "destaque": false
+  },
+  {
+   "texto": "foi",
+   "inicio": 18.64,
+   "fim": 18.8,
+   "destaque": false
+  },
+  {
+   "texto": "algo",
+   "inicio": 18.8,
+   "fim": 19.04,
+   "destaque": false
+  },
+  {
+   "texto": "como:",
+   "inicio": 19.12,
+   "fim": 19.52,
+   "destaque": false
+  },
+  {
+   "texto": "“Que",
+   "inicio": 19.84,
+   "fim": 20,
+   "destaque": false
+  },
+  {
+   "texto": "bonitinho,",
+   "inicio": 20,
+   "fim": 20.8,
+   "destaque": true
+  },
+  {
+   "texto": "mas",
+   "inicio": 20.96,
+   "fim": 21.12,
+   "destaque": false
+  },
+  {
+   "texto": "não",
+   "inicio": 21.12,
+   "fim": 21.28,
+   "destaque": false
+  },
+  {
+   "texto": "conte",
+   "inicio": 21.28,
+   "fim": 21.6,
+   "destaque": false
+  },
+  {
+   "texto": "a",
+   "inicio": 21.6,
+   "fim": 21.6,
+   "destaque": false
+  },
+  {
+   "texto": "ninguém”",
+   "inicio": 21.6,
+   "fim": 22,
+   "destaque": true
+  },
+  {
+   "texto": "Em",
+   "inicio": 22.56,
+   "fim": 22.64,
+   "destaque": false
+  },
+  {
+   "texto": "1976",
+   "inicio": 22.64,
+   "fim": 23.8,
+   "destaque": false
+  },
+  {
+   "texto": "de",
+   "inicio": 23.84,
+   "fim": 23.92,
+   "destaque": false
+  },
+  {
+   "texto": "cada",
+   "inicio": 24.56,
+   "fim": 24.8,
+   "destaque": false
+  },
+  {
+   "texto": "10",
+   "inicio": 24.8,
+   "fim": 25.44,
+   "destaque": true
+  },
+  {
+   "texto": "filmes",
+   "inicio": 25.44,
+   "fim": 25.6,
+   "destaque": false
+  },
+  {
+   "texto": "vendidos",
+   "inicio": 25.6,
+   "fim": 26.16,
+   "destaque": false
+  },
+  {
+   "texto": "nos",
+   "inicio": 26.16,
+   "fim": 26.32,
+   "destaque": false
+  },
+  {
+   "texto": "Estados",
+   "inicio": 26.32,
+   "fim": 26.72,
+   "destaque": false
+  },
+  {
+   "texto": "Unidos",
+   "inicio": 26.72,
+   "fim": 27.2,
+   "destaque": false
+  },
+  {
+   "texto": "9",
+   "inicio": 27.28,
+   "fim": 27.8,
+   "destaque": true
+  },
+  {
+   "texto": "eram",
+   "inicio": 27.84,
+   "fim": 28.08,
+   "destaque": false
+  },
+  {
+   "texto": "Kodak",
+   "inicio": 28.08,
+   "fim": 28.56,
+   "destaque": true
+  },
+  {
+   "texto": "Em",
+   "inicio": 28.96,
+   "fim": 29.12,
+   "destaque": false
+  },
+  {
+   "texto": "1988",
+   "inicio": 29.12,
+   "fim": 30.24,
+   "destaque": false
+  },
+  {
+   "texto": "a",
+   "inicio": 30.24,
+   "fim": 30.8,
+   "destaque": false
+  },
+  {
+   "texto": "Kodak",
+   "inicio": 30.8,
+   "fim": 31.2,
+   "destaque": true
+  },
+  {
+   "texto": "tinha",
+   "inicio": 31.2,
+   "fim": 31.44,
+   "destaque": false
+  },
+  {
+   "texto": "145",
+   "inicio": 31.44,
+   "fim": 32.32,
+   "destaque": true
+  },
+  {
+   "texto": "mil",
+   "inicio": 32.72,
+   "fim": 33.12,
+   "destaque": true
+  },
+  {
+   "texto": "funcionários",
+   "inicio": 33.12,
+   "fim": 33.92,
+   "destaque": false
+  },
+  {
+   "texto": "A",
+   "inicio": 34.32,
+   "fim": 34.4,
+   "destaque": false
+  },
+  {
+   "texto": "Kodak",
+   "inicio": 34.4,
+   "fim": 34.88,
+   "destaque": true
+  },
+  {
+   "texto": "até",
+   "inicio": 34.88,
+   "fim": 35.12,
+   "destaque": false
+  },
+  {
+   "texto": "lançou",
+   "inicio": 35.12,
+   "fim": 35.6,
+   "destaque": false
+  },
+  {
+   "texto": "câmeras",
+   "inicio": 35.6,
+   "fim": 36.08,
+   "destaque": false
+  },
+  {
+   "texto": "digitais",
+   "inicio": 36.08,
+   "fim": 36.8,
+   "destaque": false
+  },
+  {
+   "texto": "mas",
+   "inicio": 37.04,
+   "fim": 37.28,
+   "destaque": false
+  },
+  {
+   "texto": "o",
+   "inicio": 37.28,
+   "fim": 37.28,
+   "destaque": false
+  },
+  {
+   "texto": "lucro",
+   "inicio": 37.28,
+   "fim": 37.68,
+   "destaque": true
+  },
+  {
+   "texto": "vinha",
+   "inicio": 37.68,
+   "fim": 37.92,
+   "destaque": false
+  },
+  {
+   "texto": "do",
+   "inicio": 37.92,
+   "fim": 38,
+   "destaque": false
+  },
+  {
+   "texto": "filme",
+   "inicio": 38,
+   "fim": 38.56,
+   "destaque": true
+  },
+  {
+   "texto": "e",
+   "inicio": 38.56,
+   "fim": 38.64,
+   "destaque": false
+  },
+  {
+   "texto": "da",
+   "inicio": 38.64,
+   "fim": 38.72,
+   "destaque": false
+  },
+  {
+   "texto": "revelação",
+   "inicio": 38.72,
+   "fim": 39.44,
+   "destaque": true
+  },
+  {
+   "texto": "e",
+   "inicio": 39.76,
+   "fim": 39.84,
+   "destaque": false
+  },
+  {
+   "texto": "a",
+   "inicio": 39.84,
+   "fim": 39.84,
+   "destaque": false
+  },
+  {
+   "texto": "digital",
+   "inicio": 39.84,
+   "fim": 40.48,
+   "destaque": true
+  },
+  {
+   "texto": "acabava",
+   "inicio": 40.48,
+   "fim": 41.04,
+   "destaque": false
+  },
+  {
+   "texto": "com",
+   "inicio": 41.04,
+   "fim": 41.2,
+   "destaque": false
+  },
+  {
+   "texto": "o",
+   "inicio": 41.2,
+   "fim": 41.2,
+   "destaque": false
+  },
+  {
+   "texto": "filme",
+   "inicio": 41.2,
+   "fim": 41.6,
+   "destaque": true
+  },
+  {
+   "texto": "Em",
+   "inicio": 42.08,
+   "fim": 42.16,
+   "destaque": false
+  },
+  {
+   "texto": "janeiro",
+   "inicio": 42.16,
+   "fim": 42.64,
+   "destaque": false
+  },
+  {
+   "texto": "de",
+   "inicio": 42.64,
+   "fim": 42.72,
+   "destaque": false
+  },
+  {
+   "texto": "2012",
+   "inicio": 42.72,
+   "fim": 43.6,
+   "destaque": true
+  },
+  {
+   "texto": "recuperação",
+   "inicio": 43.84,
+   "fim": 44.48,
+   "destaque": false
+  },
+  {
+   "texto": "judicial",
+   "inicio": 44.48,
+   "fim": 45.12,
+   "destaque": true
+  },
+  {
+   "texto": "No",
+   "inicio": 45.6,
+   "fim": 45.76,
+   "destaque": false
+  },
+  {
+   "texto": "mesmo",
+   "inicio": 45.76,
+   "fim": 46.08,
+   "destaque": false
+  },
+  {
+   "texto": "ano",
+   "inicio": 46.08,
+   "fim": 46.4,
+   "destaque": false
+  },
+  {
+   "texto": "o",
+   "inicio": 46.48,
+   "fim": 46.56,
+   "destaque": false
+  },
+  {
+   "texto": "Instagram",
+   "inicio": 46.56,
+   "fim": 47.2,
+   "destaque": true
+  },
+  {
+   "texto": "de",
+   "inicio": 47.2,
+   "fim": 47.28,
+   "destaque": false
+  },
+  {
+   "texto": "13",
+   "inicio": 47.44,
+   "fim": 47.76,
+   "destaque": true
+  },
+  {
+   "texto": "funcionários",
+   "inicio": 47.76,
+   "fim": 48.48,
+   "destaque": false
+  },
+  {
+   "texto": "foi",
+   "inicio": 48.48,
+   "fim": 48.64,
+   "destaque": false
+  },
+  {
+   "texto": "comprado",
+   "inicio": 48.64,
+   "fim": 49.12,
+   "destaque": false
+  },
+  {
+   "texto": "por",
+   "inicio": 49.12,
+   "fim": 49.36,
+   "destaque": false
+  },
+  {
+   "texto": "1",
+   "inicio": 49.44,
+   "fim": 49.6,
+   "destaque": false
+  },
+  {
+   "texto": "bilhão",
+   "inicio": 49.76,
+   "fim": 50.24,
+   "destaque": true
+  },
+  {
+   "texto": "de",
+   "inicio": 50.24,
+   "fim": 50.32,
+   "destaque": false
+  },
+  {
+   "texto": "dólares",
+   "inicio": 50.32,
+   "fim": 50.96,
+   "destaque": false
+  },
+  {
+   "texto": "E",
+   "inicio": 51.36,
+   "fim": 51.36,
+   "destaque": false
+  },
+  {
+   "texto": "você,",
+   "inicio": 51.36,
+   "fim": 51.76,
+   "destaque": false
+  },
+  {
+   "texto": "largaria",
+   "inicio": 52.08,
+   "fim": 52.56,
+   "destaque": false
+  },
+  {
+   "texto": "o",
+   "inicio": 52.56,
+   "fim": 52.64,
+   "destaque": false
+  },
+  {
+   "texto": "filme",
+   "inicio": 52.64,
+   "fim": 53.12,
+   "destaque": true
+  },
+  {
+   "texto": "ou",
+   "inicio": 53.2,
+   "fim": 53.36,
+   "destaque": false
+  },
+  {
+   "texto": "protegeria",
+   "inicio": 53.36,
+   "fim": 53.92,
+   "destaque": false
+  },
+  {
+   "texto": "o",
+   "inicio": 53.92,
+   "fim": 54,
+   "destaque": false
+  },
+  {
+   "texto": "lucro?",
+   "inicio": 54,
+   "fim": 54.4,
+   "destaque": true
+  }
+ ]
+}
